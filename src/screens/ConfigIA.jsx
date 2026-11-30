@@ -53,7 +53,7 @@ export default function ConfigIA({ currentUser }) {
               <input type="password" value={cfg.apiKey} onChange={e => setCfg(c => ({ ...c, apiKey: e.target.value }))} style={inp} placeholder="sk-ant-api…" />
             </Field>
             <div style={{ marginTop: 12 }}>
-              <Field label="Modelo" hint={`Por defecto ${MODELO_DEFECTO}. Podés poner otro ID de Anthropic (ej: claude-opus-4-5).`}>
+              <Field label="Modelo" hint={`Por defecto ${MODELO_DEFECTO}. Podés poner otro ID de Anthropic (ej: claude-opus-5-5, claude-haiku-5-5).`}>
                 <input value={cfg.model} onChange={e => setCfg(c => ({ ...c, model: e.target.value }))} style={inp} placeholder={MODELO_DEFECTO} />
               </Field>
             </div>

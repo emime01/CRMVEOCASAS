@@ -4,7 +4,7 @@
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from "./firebase";
 
-export const MODELO_DEFECTO = "claude-sonnet-4-5";
+export const MODELO_DEFECTO = "claude-sonnet-5-5";
 
 let cacheCfg = null;
 
