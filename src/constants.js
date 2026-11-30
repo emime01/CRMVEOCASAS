@@ -124,14 +124,17 @@ export const TABS = {
     // {id:"comisiones",label:"Comisiones"}, // comisiones de vendedores: en pausa hasta definir las reglas
     {id:"disponibilidad",label:"Disponibilidad"},
     {id:"producciones",label:"Producciones"},
+    {id:"competencias",label:"Competencias"},
     {id:"documentos",label:"Documentos"},
     {id:"tareas",label:"Tareas"},
     {id:"tickets",label:"Tickets"},
+    {id:"config_ia",label:"Configuración IA"},
   ],
   marketing:[
     {id:"producciones",label:"Producciones"},
     {id:"social",label:"Redes Sociales"},
     {id:"metricas",label:"Métricas"},
+    {id:"competencias",label:"Competencias"},
     {id:"presentaciones",label:"Presentaciones"},
     {id:"documentos",label:"Documentos"},
     {id:"tareas",label:"Tareas"},
@@ -144,6 +147,7 @@ export const TABS = {
     {id:"inmobiliarias",label:"Inmobiliarias"},
     {id:"tareas",label:"Tareas"},
     {id:"tickets",label:"Tickets"},
+    {id:"config_ia",label:"Configuración IA"},
   ],
   gerente_general:[
     {id:"dashboard_ggeneral",label:"Dashboard"},

@@ -6,8 +6,9 @@ import { C } from "../constants";
 const AREAS = [
   { titulo: "Comercial", ids: ["dashboard", "dashboard_gerente", "dashboard_ggeneral", "ventas", "ventas_ggeneral", "inmobiliarias", "gestiones", "renovaciones", "kpis", "reportes_ggeneral"] },
   { titulo: "Administración", ids: ["facturacion", "cobros", "comisiones_crm", "comisiones", "reportes", "correccion_fechas"] },
-  { titulo: "Marketing y operaciones", ids: ["producciones", "disponibilidad", "social", "assets", "metricas", "presentaciones", "documentos"] },
+  { titulo: "Marketing y operaciones", ids: ["producciones", "disponibilidad", "social", "assets", "metricas", "competencias", "presentaciones", "documentos"] },
   { titulo: "Equipo", ids: ["tareas", "tickets"] },
+  { titulo: "Configuración", ids: ["config_ia"] },
 ];
 const ANCHO_MENU = 232;
 

@@ -27,6 +27,10 @@ import Reportes from "./screens/Reportes";
 import Metricas from "./screens/Metricas";
 import KPIs, { kpisDe } from "./screens/KPIs";
 import Producciones from "./screens/Producciones";
+import Competencias from "./screens/Competencias";
+import ConfigIA from "./screens/ConfigIA";
+import AlertaRenovaciones from "./components/AlertaRenovaciones";
+import ResumenSemanal from "./components/ResumenSemanal";
 import { COL_PROSPECTOS, marcarCliente, fechaCorta, nombreUsuario } from "./prospectos";
 import { pendientes } from "./seguimientos";
 import { porHacerDe, abierta, atrasada, frenada, estadoDe, crearAutomatica, cerrarAutomaticas } from "./tareas";
@@ -136,6 +140,7 @@ export default function App() {
   const [showPostForm, setShowPostForm] = useState(false);
   const [showObjetivoForm, setShowObjetivoForm] = useState(false);
   const [showRunForm, setShowRunForm] = useState(false);
+  const [showResumen, setShowResumen] = useState(false);
   const [editRun, setEditRun] = useState(null);
   const [kpiWeekOffset, setKpiWeekOffset] = useState(0);
   const [editAvail, setEditAvail] = useState(null);
@@ -640,6 +645,7 @@ export default function App() {
           <div style={{fontSize:28,fontWeight:800,color:C.black}}>Hola, {user.name} 👋</div>
           <div style={{fontSize:14,color:C.gray500,marginTop:4}}>Semana: {getWeekDates(0).label} · Q{currentQ} {currentAnio}</div>
         </div>
+        <AlertaRenovaciones sales={sales} currentUser={user} onVerRenovaciones={()=>irA("renovaciones")}/>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(min(160px,100%),1fr))",gap:12,marginBottom:20}}>
           <Stat label="Ventas activas" value={mySales.filter(s=>s.estado!=="cancelada").length} color={C.red}/>
           <Stat label="Facturación total" value={fmt(totalVentas)}/>
@@ -763,11 +769,13 @@ export default function App() {
         {showObjetivoForm&&<ObjetivoModal/>}
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20,flexWrap:"wrap",gap:10}}>
           <div><div style={{fontSize:28,fontWeight:800,color:C.black}}>Dashboard Equipo</div><div style={{fontSize:14,color:C.gray500}}>Semana: {getWeekDates(0).label} · Q{currentQ} {currentAnio}</div></div>
-          <div style={{display:"flex",gap:8}}>
+          <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+            <Btn onClick={()=>setShowResumen(true)}>✨ Resumen semanal</Btn>
             <Btn onClick={()=>{setEditRun(null);setShowRunForm(true);}}>+ Nuevo Run</Btn>
             <Btn variant="primary" onClick={()=>setShowObjetivoForm(true)}>+ Asignar objetivo</Btn>
           </div>
         </div>
+        <AlertaRenovaciones sales={sales} currentUser={user} onVerRenovaciones={()=>irA("renovaciones")}/>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(min(150px,100%),1fr))",gap:12,marginBottom:20}}>
           <Stat label="Ventas activas" value={activeSales.length} color={C.red}/>
           <Stat label="Facturación total" value={fmt(total)}/>
@@ -1030,6 +1038,8 @@ export default function App() {
     tareas:<Tareas tareas={tareas} setTareas={setTareas} currentUser={user} vistaInicial={inmoFiltro?.vista}/>,
     documentos:<Documentos documentos={documentos} setDocumentos={setDocumentos} currentUser={user}/>,
     presentaciones:<Presentaciones presentaciones={presentaciones} setPresentaciones={setPresentaciones} currentUser={user}/>,
+    competencias:<Competencias currentUser={user}/>,
+    config_ia:<ConfigIA currentUser={user}/>,
   };
 
   return (
@@ -1058,6 +1068,7 @@ export default function App() {
           }}/>
       )}
       {showRunForm&&<RunModal onClose={()=>{setShowRunForm(false);setEditRun(null);}}/>}
+      <ResumenSemanal sales={sales} prospectos={prospectos} abierto={showResumen} onClose={()=>setShowResumen(false)}/>
       {cambiandoClave&&<CambiarClave onClose={()=>setCambiandoClave(false)}/>}
     </div>
   );
