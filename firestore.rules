@@ -65,8 +65,16 @@ service cloud.firestore {
     match /{col}/{id} {
       allow read, write: if activo() && col in [
         'disponibilidad', 'kpis', 'producciones', 'posts_social', 'runs', 'tickets',
-        'tareas', 'documentos', 'presentaciones', 'competencias', 'metricas_ads'
+        'tareas', 'documentos', 'presentaciones', 'competencias', 'metricas_ads',
+        'inteligencia'
       ];
+    }
+
+    // Configuración (hoy solo config/ia con la API key de Anthropic): todos los activos la leen
+    // para poder usar funciones con IA; solo gerente y admin la editan.
+    match /config/{id} {
+      allow read: if activo();
+      allow write: if rol(['gerente', 'admin']);
     }
   }
 }
