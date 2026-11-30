@@ -4,7 +4,7 @@ import { fmtMoneda } from "../moneda";
 import { Card, Btn, Badge, Field, Grid2, Modal, ModalHeader, ModalBody, ModalFooter, EmptyState, inp } from "../components/UI";
 import { getAll } from "../firebase";
 import { COMPETIDORES, CATEGORIAS, nuevoRegistro, guardarCompetencia, eliminarCompetencia, extraerConIA } from "../competencias";
-import { PORTALES, INVESTIGACIONES, investigar, compararConClientes, guardarInforme, listarInformes, eliminarInforme } from "../inteligencia";
+import { PORTALES, INVESTIGACIONES, FILTROS_AMPLIACION, investigar, compararConClientes, guardarInforme, listarInformes, eliminarInforme, fusionarListas } from "../inteligencia";
 import { iaConfigurada } from "../ia";
 
 const nombre = id => USERS.find(u => u.id === id)?.name || id;
@@ -57,33 +57,55 @@ function Investigar({ currentUser, prospectos, iaOk }) {
   const [textoLibre, setTextoLibre] = useState("");
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
-  const [resultado, setResultado] = useState(null);
+  const [sesion, setSesion] = useState(null); // {titulo, pasadas[], inmobiliariasUnicas[], fuentes[], ultimoTexto, filtroUsado}
   const [guardado, setGuardado] = useState(false);
-  const [titulo, setTitulo] = useState("");
+  const [filtroActivo, setFiltroActivo] = useState("");
 
   const portal = PORTALES.find(p => p.id === portalId) || PORTALES[0];
 
-  const correr = async () => {
-    setCargando(true); setError(""); setResultado(null); setGuardado(false);
+  const nuevaSesion = () => { setSesion(null); setGuardado(false); setFiltroActivo(""); setError(""); };
+
+  const correr = async ({ ampliar = false, filtro = "" } = {}) => {
+    setCargando(true); setError(""); setGuardado(false);
     try {
+      const yaEncontradas = ampliar ? (sesion?.inmobiliariasUnicas || []) : [];
       const prompt = elegida.prompt(elegida.pideTexto ? { texto: textoLibre } : portal);
       if (!prompt.trim()) throw new Error("Escribí tu consulta.");
-      const r = await investigar({ prompt });
-      const comparadas = elegida.id === "inmo_portal" || r.inmobiliarias?.length
-        ? compararConClientes(r.inmobiliarias || [], prospectos)
-        : [];
-      setResultado({ ...r, comparadas });
-      setTitulo(`${elegida.titulo}${elegida.pideportal ? ` — ${portal.nombre}` : ""}`);
+      const r = await investigar({ prompt }, { yaEncontradas, filtro });
+      setSesion(prev => {
+        const pasadas = [...(prev?.pasadas || []), { filtro: filtro || "primera pasada", texto: r.texto, fuentes: r.fuentes, nuevas: r.inmobiliarias.length, timestamp: new Date().toISOString() }];
+        const todasLasListas = pasadas.map(p => []).concat([prev?.inmobiliariasUnicas || [], r.inmobiliarias]);
+        const unicas = fusionarListas([prev?.inmobiliariasUnicas || [], r.inmobiliarias]);
+        const todasFuentes = [...(prev?.fuentes || []), ...(r.fuentes || [])];
+        // dedup fuentes por URL
+        const vistosFu = new Set();
+        const fuentesUnicas = todasFuentes.filter(f => { if (vistosFu.has(f.url)) return false; vistosFu.add(f.url); return true; });
+        return {
+          titulo: prev?.titulo || `${elegida.titulo}${elegida.pideportal ? ` — ${portal.nombre}` : ""}`,
+          pasadas,
+          inmobiliariasUnicas: unicas,
+          fuentes: fuentesUnicas,
+          ultimoTexto: r.texto,
+        };
+      });
     } catch (e) { setError(e.message || String(e)); }
     setCargando(false);
   };
 
+  const comparadas = sesion ? compararConClientes(sesion.inmobiliariasUnicas, prospectos) : [];
+
   const guardar = async () => {
+    if (!sesion) return;
     const limpio = {
-      titulo, investigacion: elegida.id, portal: elegida.pideportal ? portal.id : null,
+      titulo: sesion.titulo,
+      investigacion: elegida.id,
+      portal: elegida.pideportal ? portal.id : null,
       consulta: elegida.pideTexto ? textoLibre : null,
-      texto: resultado.texto, fuentes: resultado.fuentes, inmobiliarias: resultado.inmobiliarias || [],
-      comparadas: resultado.comparadas,
+      pasadas: sesion.pasadas,
+      texto: sesion.ultimoTexto,
+      fuentes: sesion.fuentes,
+      inmobiliarias: sesion.inmobiliariasUnicas,
+      comparadas,
       creado_por: currentUser.id,
     };
     await guardarInforme(limpio);
@@ -110,7 +132,7 @@ function Investigar({ currentUser, prospectos, iaOk }) {
       <Card style={{ marginBottom: 16 }}>
         {elegida.pideportal && (
           <Field label="Portal">
-            <select value={portalId} onChange={e => setPortalId(e.target.value)} style={inp}>
+            <select value={portalId} onChange={e => { setPortalId(e.target.value); nuevaSesion(); }} style={inp} disabled={!!sesion}>
               {PORTALES.map(p => <option key={p.id} value={p.id}>{p.nombre} · {p.dominio}</option>)}
             </select>
           </Field>
@@ -118,19 +140,128 @@ function Investigar({ currentUser, prospectos, iaOk }) {
         {elegida.pideTexto && (
           <Field label="Tu pregunta" hint="En lenguaje natural. Ej: '¿Qué funcionalidades nuevas lanzó InfoCasas este año?'">
             <textarea value={textoLibre} onChange={e => setTextoLibre(e.target.value)} rows={3}
-              style={{ ...inp, resize: "vertical" }} placeholder="Ej: ¿qué planes premium tienen las inmobiliarias boutique en Gallito?" />
+              style={{ ...inp, resize: "vertical" }} placeholder="Ej: ¿qué planes premium tienen las inmobiliarias boutique en Gallito?" disabled={!!sesion} />
           </Field>
         )}
-        <div style={{ marginTop: 14 }}>
-          <Btn variant="primary" disabled={!iaOk || cargando || (elegida.pideTexto && !textoLibre.trim())} onClick={correr}>
+        <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {!sesion && <Btn variant="primary" disabled={!iaOk || cargando || (elegida.pideTexto && !textoLibre.trim())} onClick={() => correr()}>
             {cargando ? "Investigando… (puede tardar 20-60s)" : "🔎 Investigar"}
-          </Btn>
+          </Btn>}
+          {sesion && <Btn onClick={nuevaSesion}>Nueva búsqueda</Btn>}
         </div>
         {error && <div style={{ marginTop: 10, color: C.red, fontSize: 12 }}>{error}</div>}
       </Card>
 
-      {resultado && <Resultado titulo={titulo} resultado={resultado} prospectos={prospectos} guardar={guardar} guardado={guardado} />}
+      {sesion && (
+        <>
+          <ResultadoAcumulado sesion={sesion} comparadas={comparadas} guardar={guardar} guardado={guardado} />
+          {elegida.multipasada && (
+            <Card style={{ marginTop: 14 }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: C.black, marginBottom: 4 }}>Ampliar búsqueda</div>
+              <div style={{ fontSize: 11, color: C.gray500, marginBottom: 10 }}>
+                Hacé pasadas sucesivas para traer más inmobiliarias. Cada pasada excluye las ya encontradas y suma lo nuevo.
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
+                <Btn size="sm" variant="primary" disabled={cargando || !iaOk} onClick={() => correr({ ampliar: true, filtro: "inmobiliarias no listadas antes, cualquier zona" })}>
+                  {cargando ? "Buscando…" : "🔄 Buscar más (sin filtro)"}
+                </Btn>
+                {FILTROS_AMPLIACION.map(f => (
+                  <Btn key={f.id} size="sm" disabled={cargando || !iaOk} onClick={() => { setFiltroActivo(f.id); correr({ ampliar: true, filtro: f.texto }); }}>
+                    {filtroActivo === f.id && cargando ? "…" : f.label}
+                  </Btn>
+                ))}
+              </div>
+              <Field label="Foco personalizado (opcional)" hint="Ej: 'barrio Pocitos', 'inmobiliarias que solo alquilan temporarios', 'letra B'">
+                <input placeholder="Pasá un criterio y hacé una pasada focal" style={inp}
+                  onKeyDown={e => { if (e.key === "Enter" && e.currentTarget.value.trim()) { correr({ ampliar: true, filtro: e.currentTarget.value.trim() }); e.currentTarget.value = ""; } }} />
+              </Field>
+            </Card>
+          )}
+        </>
+      )}
     </div>
+  );
+}
+
+function ResultadoAcumulado({ sesion, comparadas, guardar, guardado }) {
+  const noClientes = comparadas.filter(c => !c.cliente);
+  const clientes = comparadas.filter(c => c.cliente);
+  const totalPasadas = sesion.pasadas.length;
+  return (
+    <Card>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+        <div>
+          <div style={{ fontWeight: 800, fontSize: 15, color: C.black }}>{sesion.titulo}</div>
+          <div style={{ fontSize: 11, color: C.gray500 }}>
+            {totalPasadas} pasada{totalPasadas !== 1 ? "s" : ""} · <strong>{sesion.inmobiliariasUnicas.length}</strong> inmobiliarias únicas acumuladas
+          </div>
+        </div>
+        {guardar && (guardado
+          ? <Badge color="green">Guardado ✓</Badge>
+          : <Btn size="sm" onClick={guardar}>💾 Guardar informe</Btn>)}
+      </div>
+
+      {comparadas.length > 0 && (
+        <div style={{ marginBottom: 14, padding: "10px 14px", background: C.gray50, borderRadius: 8 }}>
+          <div style={{ fontWeight: 700, fontSize: 13, color: C.black, marginBottom: 8 }}>
+            {comparadas.length} detectadas · <span style={{ color: C.red }}>{noClientes.length} NO son clientes</span> · <span style={{ color: "#10B981" }}>{clientes.length} ya son clientes</span>
+          </div>
+          {noClientes.length > 0 && (
+            <>
+              <div style={{ fontSize: 11, fontWeight: 600, color: C.red, marginTop: 6, marginBottom: 4 }}>POTENCIALES LEADS (no están en tu base)</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 6 }}>
+                {noClientes.map((c, i) => (
+                  <span key={i} style={{ padding: "3px 10px", borderRadius: 14, fontSize: 11, background: "#FEE5E8", border: `1px solid ${C.red}`, color: C.red, fontWeight: 600 }}>{c.nombre}</span>
+                ))}
+              </div>
+            </>
+          )}
+          {clientes.length > 0 && (
+            <>
+              <div style={{ fontSize: 11, fontWeight: 600, color: "#10B981", marginTop: 8, marginBottom: 4 }}>YA SON CLIENTES/PROSPECTOS</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+                {clientes.map((c, i) => (
+                  <span key={i} style={{ padding: "3px 10px", borderRadius: 14, fontSize: 11, background: "#E8F5E9", border: `1px solid #10B981`, color: "#10B981", fontWeight: 600 }}>{c.nombre} ✓</span>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      <div style={{ fontSize: 12, color: C.gray500, marginBottom: 6, fontWeight: 600 }}>DETALLE DE LA ÚLTIMA PASADA</div>
+      <div style={{ fontSize: 13, color: C.gray700, lineHeight: 1.6, whiteSpace: "pre-wrap", background: C.gray50, padding: "10px 14px", borderRadius: 6 }}>
+        {sesion.ultimoTexto}
+      </div>
+
+      {sesion.pasadas.length > 1 && (
+        <details style={{ marginTop: 12 }}>
+          <summary style={{ cursor: "pointer", fontSize: 12, color: C.gray600, fontWeight: 600 }}>
+            Historial de pasadas ({sesion.pasadas.length})
+          </summary>
+          <ol style={{ margin: "8px 0 0", paddingLeft: 20, fontSize: 11, color: C.gray600 }}>
+            {sesion.pasadas.map((p, i) => (
+              <li key={i} style={{ marginBottom: 4 }}>
+                <strong>{p.filtro}</strong> — +{p.nuevas} inmobiliarias · {new Date(p.timestamp).toLocaleTimeString("es-UY", { hour: "2-digit", minute: "2-digit" })}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      {(sesion.fuentes || []).length > 0 && (
+        <div style={{ marginTop: 14, paddingTop: 10, borderTop: `1px solid ${C.gray200}` }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: C.gray600, marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 }}>Fuentes citadas ({sesion.fuentes.length})</div>
+          <ol style={{ margin: 0, paddingLeft: 20, fontSize: 11, maxHeight: 140, overflowY: "auto" }}>
+            {sesion.fuentes.map((f, i) => (
+              <li key={i} style={{ marginBottom: 3 }}>
+                <a href={f.url} target="_blank" rel="noreferrer" style={{ color: C.red }}>{f.titulo}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </Card>
   );
 }
 

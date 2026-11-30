@@ -18,15 +18,17 @@ export const INVESTIGACIONES = [
   {
     id: "inmo_portal",
     titulo: "Inmobiliarias publicando en un portal",
-    descripcion: "Listado de inmobiliarias que publican actualmente en el portal elegido, con cuántos avisos tienen cada una.",
+    descripcion: "Listado exhaustivo de inmobiliarias que publican en el portal. Se amplía por pasadas: podés seguir buscando por ciudad/letra para traer todas.",
     pideportal: true,
-    prompt: p => `Buscá en ${p.nombre} (${p.dominio}) qué inmobiliarias están publicando propiedades en este momento en Uruguay.
-Devolveme una lista estructurada con:
-- Nombre de la inmobiliaria tal como figura en el portal
-- Cantidad aproximada de avisos activos (si el portal lo muestra)
-- Ciudad principal
-Si hay más de 25, dame las 25 principales por cantidad de avisos. No inventes: si un dato no está, dejalo en blanco.
-Al final, sumá cuántas inmobiliarias detectaste en total.`,
+    multipasada: true,
+    prompt: p => `Buscá en ${p.nombre} (${p.dominio}) TODAS las inmobiliarias que publican propiedades en este momento en Uruguay.
+Empezá por el directorio de inmobiliarias del portal si existe (ej: ${p.dominio}/inmobiliarias), por páginas de agentes/vendedores, o por los avisos destacados que muestren el nombre de la inmobiliaria publicadora.
+Devolveme la lista más completa posible. Para cada inmobiliaria:
+- Nombre tal como figura en el portal
+- Cantidad aproximada de avisos activos (si se ve)
+- Ciudad principal (si se ve)
+No inventes: si un dato no está, dejalo en blanco. No cortes la lista; devolvé todo lo que pudiste encontrar.
+Al final, decí explícitamente cuántas detectaste y si creés que quedó más por descubrir (con una pista de dónde buscar: por ciudad, por letra, por barrio).`,
   },
   {
     id: "novedades_portal",
@@ -104,29 +106,59 @@ export const compararConClientes = (nombresDetectados, nuestrasInmobiliarias) =>
 };
 
 // Pide a Claude que investigue. Devuelve texto (markdown), fuentes y, si pudo, una lista de inmobiliarias detectadas.
-export const investigar = async (consulta) => {
+// Para pasadas sucesivas: pasale `yaEncontradas` (array de nombres) y `filtro` (ej: "en Punta del Este", "letra A")
+// para que no repita lo mismo.
+export const investigar = async (consulta, { yaEncontradas = [], filtro = "" } = {}) => {
+  const exclusion = yaEncontradas.length
+    ? `\n\nIMPORTANTE: Las siguientes inmobiliarias ya están en nuestra lista, NO las incluyas de nuevo. Buscá OTRAS que no estén acá:\n${yaEncontradas.map(n => "- " + n).join("\n")}`
+    : "";
+  const foco = filtro ? `\n\nFoco de esta búsqueda: ${filtro}. Priorizá inmobiliarias que cumplan ese criterio.` : "";
   const { texto, fuentes } = await llamarIAConBusqueda({
-    prompt: consulta.prompt + `
+    prompt: consulta.prompt + foco + exclusion + `
 
 Si tu respuesta incluye una lista de inmobiliarias, al final agregá un bloque JSON con la clave "inmobiliarias_detectadas" conteniendo SOLO los nombres (array de strings). Ejemplo:
 \`\`\`json
 {"inmobiliarias_detectadas": ["Nombre 1", "Nombre 2"]}
 \`\`\`
 Si no hay inmobiliarias concretas, no incluyas el bloque.`,
-    sistema: "Sos un analista de competencia para Veo Casas, un portal inmobiliario de Uruguay. Investigás portales y noticias, citás siempre las fuentes y sos honesto cuando algo no se pudo verificar.",
-    maxTokens: 3500,
+    sistema: "Sos un analista de competencia para Veo Casas, un portal inmobiliario de Uruguay. Investigás portales y noticias, citás siempre las fuentes y sos honesto cuando algo no se pudo verificar. Priorizás listas exhaustivas: no cortes salvo que no haya más datos.",
+    maxTokens: 4000,
     maxBusquedas: 6,
   });
-  // Intentar extraer la lista de inmobiliarias si Claude la incluyó
   let inmobiliarias = [];
   const m = texto.match(/\{[^{}]*"inmobiliarias_detectadas"[\s\S]*?\}/);
   if (m) {
     try { inmobiliarias = JSON.parse(m[0]).inmobiliarias_detectadas || []; } catch {}
   }
-  // El texto final que mostramos no incluye el JSON técnico
   const textoLimpio = texto.replace(/```json[\s\S]*?```/g, "").replace(/\{[^{}]*"inmobiliarias_detectadas"[\s\S]*?\}/g, "").trim();
   return { texto: textoLimpio, fuentes, inmobiliarias };
 };
+
+// Normalización simple para deduplicar listados entre pasadas (ignora acentos, mayúsculas, puntuación).
+const clave = s => (s || "")
+  .toString().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/[^a-z0-9]/g, "").trim();
+
+export const fusionarListas = (listas) => {
+  const vistos = new Map();
+  for (const n of listas.flat()) {
+    const k = clave(n);
+    if (k && !vistos.has(k)) vistos.set(k, n);
+  }
+  return [...vistos.values()];
+};
+
+// Pistas de pasadas sucesivas para ampliar la búsqueda de inmobiliarias por portal.
+export const FILTROS_AMPLIACION = [
+  { id: "montevideo",    label: "Montevideo",          texto: "solo Montevideo capital" },
+  { id: "canelones",     label: "Canelones / Costa Oro", texto: "en Canelones y Costa de Oro" },
+  { id: "maldonado",     label: "Maldonado / Punta",    texto: "en Maldonado, Punta del Este y La Barra" },
+  { id: "interior",      label: "Interior",             texto: "en el interior del país (fuera de Montevideo, Canelones y Maldonado)" },
+  { id: "boutique",      label: "Boutique / chicas",    texto: "inmobiliarias chicas o boutique, no cadenas" },
+  { id: "cadenas",       label: "Cadenas / grandes",    texto: "cadenas o inmobiliarias grandes con oficinas en varias zonas" },
+  { id: "a_m",           label: "Letra A-M",            texto: "cuyo nombre empiece entre A y M" },
+  { id: "n_z",           label: "Letra N-Z",            texto: "cuyo nombre empiece entre N y Z" },
+];
 
 export const guardarInforme = async (datos) => addItem("inteligencia", {
   ...datos,
