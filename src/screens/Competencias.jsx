@@ -4,11 +4,243 @@ import { fmtMoneda } from "../moneda";
 import { Card, Btn, Badge, Field, Grid2, Modal, ModalHeader, ModalBody, ModalFooter, EmptyState, inp } from "../components/UI";
 import { getAll } from "../firebase";
 import { COMPETIDORES, CATEGORIAS, nuevoRegistro, guardarCompetencia, eliminarCompetencia, extraerConIA } from "../competencias";
+import { PORTALES, INVESTIGACIONES, investigar, compararConClientes, guardarInforme, listarInformes, eliminarInforme } from "../inteligencia";
 import { iaConfigurada } from "../ia";
 
 const nombre = id => USERS.find(u => u.id === id)?.name || id;
 
-export default function Competencias({ currentUser }) {
+export default function Competencias({ currentUser, prospectos, cargarInmobiliarias }) {
+  const [tab, setTab] = useState("investigar");
+  const [iaOk, setIaOk] = useState(false);
+  useEffect(() => { iaConfigurada().then(setIaOk); }, []);
+  useEffect(() => { if (!prospectos && cargarInmobiliarias) cargarInmobiliarias(); }, []);
+
+  return (
+    <div style={{ padding: "1.5rem", maxWidth: 1000 }}>
+      <div style={{ marginBottom: 16 }}>
+        <div style={{ fontSize: 20, fontWeight: 800, color: C.black }}>Competencia</div>
+        <div style={{ fontSize: 12, color: C.gray500, marginTop: 2 }}>
+          Inteligencia sobre portales e inmobiliarias de Uruguay: InfoCasas, Mercado Libre, Gallito, Casas y Más, El País.
+        </div>
+      </div>
+
+      <div style={{ display: "flex", gap: 2, borderBottom: `1px solid ${C.gray200}`, marginBottom: 18 }}>
+        {[
+          { id: "investigar", label: "✨ Investigar con IA" },
+          { id: "informes",   label: "Informes guardados" },
+          { id: "registros",  label: "Registros manuales" },
+        ].map(t => (
+          <button key={t.id} onClick={() => setTab(t.id)}
+            style={{ padding: "10px 16px", border: "none", background: "none", fontSize: 13, fontWeight: tab === t.id ? 700 : 500, color: tab === t.id ? C.red : C.gray500, borderBottom: `2px solid ${tab === t.id ? C.red : "transparent"}`, cursor: "pointer" }}>
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {!iaOk && tab !== "registros" && (
+        <div style={{ padding: "10px 14px", background: "#FFF8E1", border: "1px solid #F5A623", borderRadius: 8, fontSize: 12, color: "#6B4800", marginBottom: 14 }}>
+          IA no configurada. Pedile a admin/gerencia que cargue la API key en <strong>Configuración IA</strong> para poder investigar.
+        </div>
+      )}
+
+      {tab === "investigar" && <Investigar currentUser={currentUser} prospectos={prospectos || []} iaOk={iaOk} />}
+      {tab === "informes" && <Informes currentUser={currentUser} prospectos={prospectos || []} />}
+      {tab === "registros" && <Registros currentUser={currentUser} />}
+    </div>
+  );
+}
+
+// ─── INVESTIGAR ─────────────────────────────────────────────────────
+function Investigar({ currentUser, prospectos, iaOk }) {
+  const [elegida, setElegida] = useState(INVESTIGACIONES[0]);
+  const [portalId, setPortalId] = useState("infocasas");
+  const [textoLibre, setTextoLibre] = useState("");
+  const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState("");
+  const [resultado, setResultado] = useState(null);
+  const [guardado, setGuardado] = useState(false);
+  const [titulo, setTitulo] = useState("");
+
+  const portal = PORTALES.find(p => p.id === portalId) || PORTALES[0];
+
+  const correr = async () => {
+    setCargando(true); setError(""); setResultado(null); setGuardado(false);
+    try {
+      const prompt = elegida.prompt(elegida.pideTexto ? { texto: textoLibre } : portal);
+      if (!prompt.trim()) throw new Error("Escribí tu consulta.");
+      const r = await investigar({ prompt });
+      const comparadas = elegida.id === "inmo_portal" || r.inmobiliarias?.length
+        ? compararConClientes(r.inmobiliarias || [], prospectos)
+        : [];
+      setResultado({ ...r, comparadas });
+      setTitulo(`${elegida.titulo}${elegida.pideportal ? ` — ${portal.nombre}` : ""}`);
+    } catch (e) { setError(e.message || String(e)); }
+    setCargando(false);
+  };
+
+  const guardar = async () => {
+    const limpio = {
+      titulo, investigacion: elegida.id, portal: elegida.pideportal ? portal.id : null,
+      consulta: elegida.pideTexto ? textoLibre : null,
+      texto: resultado.texto, fuentes: resultado.fuentes, inmobiliarias: resultado.inmobiliarias || [],
+      comparadas: resultado.comparadas,
+      creado_por: currentUser.id,
+    };
+    await guardarInforme(limpio);
+    setGuardado(true);
+  };
+
+  return (
+    <div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(260px,100%),1fr))", gap: 10, marginBottom: 16 }}>
+        {INVESTIGACIONES.map(inv => (
+          <button key={inv.id} onClick={() => setElegida(inv)}
+            style={{
+              textAlign: "left", padding: 14, borderRadius: 10, cursor: "pointer",
+              border: `2px solid ${elegida.id === inv.id ? C.red : C.gray200}`,
+              background: elegida.id === inv.id ? "#FFF6F7" : "white",
+              fontFamily: "inherit",
+            }}>
+            <div style={{ fontWeight: 700, color: C.black, fontSize: 13, marginBottom: 4 }}>{inv.titulo}</div>
+            <div style={{ fontSize: 11, color: C.gray500, lineHeight: 1.4 }}>{inv.descripcion}</div>
+          </button>
+        ))}
+      </div>
+
+      <Card style={{ marginBottom: 16 }}>
+        {elegida.pideportal && (
+          <Field label="Portal">
+            <select value={portalId} onChange={e => setPortalId(e.target.value)} style={inp}>
+              {PORTALES.map(p => <option key={p.id} value={p.id}>{p.nombre} · {p.dominio}</option>)}
+            </select>
+          </Field>
+        )}
+        {elegida.pideTexto && (
+          <Field label="Tu pregunta" hint="En lenguaje natural. Ej: '¿Qué funcionalidades nuevas lanzó InfoCasas este año?'">
+            <textarea value={textoLibre} onChange={e => setTextoLibre(e.target.value)} rows={3}
+              style={{ ...inp, resize: "vertical" }} placeholder="Ej: ¿qué planes premium tienen las inmobiliarias boutique en Gallito?" />
+          </Field>
+        )}
+        <div style={{ marginTop: 14 }}>
+          <Btn variant="primary" disabled={!iaOk || cargando || (elegida.pideTexto && !textoLibre.trim())} onClick={correr}>
+            {cargando ? "Investigando… (puede tardar 20-60s)" : "🔎 Investigar"}
+          </Btn>
+        </div>
+        {error && <div style={{ marginTop: 10, color: C.red, fontSize: 12 }}>{error}</div>}
+      </Card>
+
+      {resultado && <Resultado titulo={titulo} resultado={resultado} prospectos={prospectos} guardar={guardar} guardado={guardado} />}
+    </div>
+  );
+}
+
+// ─── RESULTADO ──────────────────────────────────────────────────────
+function Resultado({ titulo, resultado, prospectos, guardar, guardado }) {
+  const noClientes = (resultado.comparadas || []).filter(c => !c.cliente);
+  const clientes = (resultado.comparadas || []).filter(c => c.cliente);
+  return (
+    <Card>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+        <div style={{ fontWeight: 800, fontSize: 15, color: C.black }}>{titulo}</div>
+        {guardar && (guardado
+          ? <Badge color="green">Guardado ✓</Badge>
+          : <Btn size="sm" onClick={guardar}>💾 Guardar informe</Btn>)}
+      </div>
+
+      {resultado.comparadas && resultado.comparadas.length > 0 && (
+        <div style={{ marginBottom: 14, padding: "10px 14px", background: C.gray50, borderRadius: 8 }}>
+          <div style={{ fontWeight: 700, fontSize: 13, color: C.black, marginBottom: 8 }}>
+            Inmobiliarias detectadas: {resultado.comparadas.length} · <span style={{ color: C.red }}>{noClientes.length} NO son clientes</span>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 6 }}>
+            {noClientes.map((c, i) => (
+              <span key={i} title="Potencial lead — no está en Inmobiliarias" style={{ padding: "3px 10px", borderRadius: 14, fontSize: 11, background: "#FEE5E8", border: `1px solid ${C.red}`, color: C.red, fontWeight: 600 }}>
+                {c.nombre}
+              </span>
+            ))}
+          </div>
+          {clientes.length > 0 && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 6 }}>
+              {clientes.map((c, i) => (
+                <span key={i} title="Ya es cliente/prospecto nuestro" style={{ padding: "3px 10px", borderRadius: 14, fontSize: 11, background: "#E8F5E9", border: `1px solid #10B981`, color: "#10B981", fontWeight: 600 }}>
+                  {c.nombre} ✓
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      <div style={{ fontSize: 13, color: C.gray700, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
+        {resultado.texto}
+      </div>
+
+      {(resultado.fuentes || []).length > 0 && (
+        <div style={{ marginTop: 14, paddingTop: 10, borderTop: `1px solid ${C.gray200}` }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: C.gray600, marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 }}>Fuentes citadas</div>
+          <ol style={{ margin: 0, paddingLeft: 20, fontSize: 11 }}>
+            {resultado.fuentes.map((f, i) => (
+              <li key={i} style={{ marginBottom: 3 }}>
+                <a href={f.url} target="_blank" rel="noreferrer" style={{ color: C.red }}>{f.titulo}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+// ─── INFORMES GUARDADOS ─────────────────────────────────────────────
+function Informes({ currentUser, prospectos }) {
+  const [lista, setLista] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [abierto, setAbierto] = useState(null);
+
+  useEffect(() => { (async () => { setLista(await listarInformes() || []); setCargando(false); })(); }, []);
+  const puedeEditar = ["gerente", "marketing"].includes(currentUser.role);
+
+  const eliminar = async id => {
+    if (!window.confirm("¿Eliminar este informe?")) return;
+    await eliminarInforme(id);
+    setLista(l => l.filter(x => x.id !== id));
+  };
+
+  if (cargando) return <div style={{ color: C.gray500 }}>Cargando…</div>;
+  if (!lista.length) return <EmptyState icon="📄" title="Sin informes" desc="Correr una investigación en la pestaña anterior y guardarla." />;
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      {lista.map(inf => (
+        <Card key={inf.id} style={{ cursor: "pointer" }}>
+          <div onClick={() => setAbierto(abierto === inf.id ? null : inf.id)}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, flexWrap: "wrap" }}>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: 14, color: C.black }}>{inf.titulo || "Informe"}</div>
+                <div style={{ fontSize: 11, color: C.gray500, marginTop: 2 }}>
+                  {new Date(inf.creado_el).toLocaleDateString("es-UY", { day: "numeric", month: "long", year: "numeric" })} · {nombre(inf.creado_por)}
+                  {inf.inmobiliarias?.length > 0 && ` · ${inf.inmobiliarias.length} inmobiliarias detectadas`}
+                </div>
+              </div>
+              <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                {inf.comparadas && <Badge color="red">{inf.comparadas.filter(c => !c.cliente).length} no clientes</Badge>}
+                {puedeEditar && <button onClick={e => { e.stopPropagation(); eliminar(inf.id); }} style={{ background: "none", border: "none", color: C.gray400, cursor: "pointer" }}>🗑</button>}
+              </div>
+            </div>
+          </div>
+          {abierto === inf.id && (
+            <div style={{ marginTop: 12, paddingTop: 12, borderTop: `1px solid ${C.gray200}` }}>
+              <Resultado titulo={inf.titulo} resultado={{ texto: inf.texto, fuentes: inf.fuentes || [], comparadas: inf.comparadas || [] }} prospectos={prospectos} guardar={null} />
+            </div>
+          )}
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+// ─── REGISTROS MANUALES (lo que ya teníamos) ────────────────────────
+function Registros({ currentUser }) {
   const [lista, setLista] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [form, setForm] = useState(null);
@@ -17,9 +249,7 @@ export default function Competencias({ currentUser }) {
 
   useEffect(() => { (async () => {
     const [items, ok] = await Promise.all([getAll("competencias", "fecha"), iaConfigurada()]);
-    setLista(items || []);
-    setIaOk(ok);
-    setCargando(false);
+    setLista(items || []); setIaOk(ok); setCargando(false);
   })(); }, []);
 
   const puedeEditar = ["gerente", "marketing"].includes(currentUser.role);
@@ -36,35 +266,22 @@ export default function Competencias({ currentUser }) {
 
   const guardar = async datos => {
     const { modo, ...limpio } = datos;
-    const guardado = await guardarCompetencia(limpio);
-    if (guardado) setLista(l => [guardado, ...l]);
+    const g = await guardarCompetencia(limpio);
+    if (g) setLista(l => [g, ...l]);
     setForm(null);
   };
 
   return (
-    <div style={{ padding: "1.5rem", maxWidth: 1000 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 10 }}>
-        <div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: C.black }}>Competencias</div>
-          <div style={{ fontSize: 12, color: C.gray500, marginTop: 2 }}>
-            Qué está ofreciendo la competencia: planes, precios y productos. Lo usamos para ajustar propuesta y comunicar diferenciales.
-          </div>
-        </div>
+    <div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
+        <div style={{ fontSize: 13, color: C.gray500 }}>Registros puntuales de ofertas o anuncios que ves a mano.</div>
         {puedeEditar && (
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <Btn onClick={abrirManual}>+ Agregar</Btn>
-            <Btn variant="primary" onClick={abrirIA} title={iaOk ? "Pegá un texto y la IA lo estructura" : "Primero hay que cargar la API key en Configuración IA"}>
-              ✨ Agregar con IA
-            </Btn>
+            <Btn size="sm" onClick={abrirManual}>+ Agregar</Btn>
+            <Btn size="sm" variant="primary" onClick={abrirIA} disabled={!iaOk}>✨ Con IA desde texto</Btn>
           </div>
         )}
       </div>
-
-      {!iaOk && puedeEditar && (
-        <div style={{ padding: "10px 14px", background: "#FFF8E1", border: "1px solid #F5A623", borderRadius: 8, fontSize: 12, color: "#6B4800", marginBottom: 14 }}>
-          IA no configurada. El botón "Agregar con IA" te va a pedir que admin cargue la API key de Anthropic en <strong>Configuración IA</strong>.
-        </div>
-      )}
 
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 14 }}>
         <Btn size="sm" variant={filtro === "todos" ? "primary" : "outline"} onClick={() => setFiltro("todos")}>Todos ({lista.length})</Btn>
@@ -76,7 +293,7 @@ export default function Competencias({ currentUser }) {
       </div>
 
       {cargando ? <div style={{ color: C.gray500 }}>Cargando…</div>
-        : !filtradas.length ? <EmptyState icon="🔍" title="Sin registros" desc="Agregá el primero con “+ Agregar” o pegá un texto y usá la IA." />
+        : !filtradas.length ? <EmptyState icon="📝" title="Sin registros" desc="Agregá el primero con '+ Agregar' o con IA desde texto pegado." />
           : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(300px,100%),1fr))", gap: 12 }}>
               {filtradas.map(r => (
@@ -118,30 +335,16 @@ function ModalManual({ form, setForm, onGuardar, onClose }) {
       <ModalHeader title="Agregar competencia" subtitle="Ingresá los datos del producto o plan observado" onClose={onClose} />
       <ModalBody>
         <Grid2>
-          <Field label="Competidor">
-            <select value={form.competidor} onChange={set("competidor")} style={inp}>{COMPETIDORES.map(c => <option key={c}>{c}</option>)}</select>
-          </Field>
-          <Field label="Categoría">
-            <select value={form.categoria} onChange={set("categoria")} style={inp}>{CATEGORIAS.map(c => <option key={c}>{c}</option>)}</select>
-          </Field>
+          <Field label="Competidor"><select value={form.competidor} onChange={set("competidor")} style={inp}>{COMPETIDORES.map(c => <option key={c}>{c}</option>)}</select></Field>
+          <Field label="Categoría"><select value={form.categoria} onChange={set("categoria")} style={inp}>{CATEGORIAS.map(c => <option key={c}>{c}</option>)}</select></Field>
           <Field label="Producto / Plan"><input value={form.producto} onChange={set("producto")} style={inp} placeholder="Ej: Plan Plus"/></Field>
           <Field label="Fecha"><input type="date" value={form.fecha} onChange={set("fecha")} style={inp} /></Field>
-          <Field label="Precio">
-            <input type="text" inputMode="numeric" value={form.precio} onChange={e => setForm(f => ({ ...f, precio: e.target.value.replace(/[^\d.]/g, "") }))} style={inp} placeholder="0" />
-          </Field>
-          <Field label="Moneda">
-            <select value={form.moneda} onChange={set("moneda")} style={inp}><option value="UYU">UYU</option><option value="USD">USD</option></select>
-          </Field>
+          <Field label="Precio"><input type="text" inputMode="numeric" value={form.precio} onChange={e => setForm(f => ({ ...f, precio: e.target.value.replace(/[^\d.]/g, "") }))} style={inp} placeholder="0" /></Field>
+          <Field label="Moneda"><select value={form.moneda} onChange={set("moneda")} style={inp}><option value="UYU">UYU</option><option value="USD">USD</option></select></Field>
         </Grid2>
-        <div style={{ marginTop: 10 }}>
-          <Field label="Detalle"><textarea value={form.detalle} onChange={set("detalle")} rows={2} style={{ ...inp, resize: "vertical" }} placeholder="Qué incluye, cantidad, duración…" /></Field>
-        </div>
-        <div style={{ marginTop: 10 }}>
-          <Field label="Fuente (URL opcional)"><input value={form.fuente_url} onChange={set("fuente_url")} style={inp} placeholder="https://…" /></Field>
-        </div>
-        <div style={{ marginTop: 10 }}>
-          <Field label="Notas"><textarea value={form.notas} onChange={set("notas")} rows={2} style={{ ...inp, resize: "vertical" }} placeholder="Observaciones…" /></Field>
-        </div>
+        <div style={{ marginTop: 10 }}><Field label="Detalle"><textarea value={form.detalle} onChange={set("detalle")} rows={2} style={{ ...inp, resize: "vertical" }} placeholder="Qué incluye, cantidad, duración…" /></Field></div>
+        <div style={{ marginTop: 10 }}><Field label="Fuente (URL opcional)"><input value={form.fuente_url} onChange={set("fuente_url")} style={inp} placeholder="https://…" /></Field></div>
+        <div style={{ marginTop: 10 }}><Field label="Notas"><textarea value={form.notas} onChange={set("notas")} rows={2} style={{ ...inp, resize: "vertical" }} placeholder="Observaciones…" /></Field></div>
       </ModalBody>
       <ModalFooter>
         <Btn onClick={onClose}>Cancelar</Btn>
@@ -152,11 +355,12 @@ function ModalManual({ form, setForm, onGuardar, onClose }) {
 }
 
 function ModalIA({ form, setForm, onGuardar, onClose }) {
-  const [paso, setPaso] = useState("texto"); // texto → preview
+  const [paso, setPaso] = useState("texto");
   const [texto, setTexto] = useState("");
   const [url, setUrl] = useState("");
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
+  const [guardando, setGuardando] = useState(false);
 
   const extraer = async () => {
     if (!texto.trim()) return;
@@ -170,7 +374,6 @@ function ModalIA({ form, setForm, onGuardar, onClose }) {
   };
 
   const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }));
-  const [guardando, setGuardando] = useState(false);
 
   return (
     <Modal onClose={onClose} maxWidth={620}>
@@ -179,12 +382,10 @@ function ModalIA({ form, setForm, onGuardar, onClose }) {
       <ModalBody>
         {paso === "texto" ? (
           <>
-            <Field label="URL de la fuente (opcional)">
-              <input value={url} onChange={e => setUrl(e.target.value)} style={inp} placeholder="https://infocasas.com.uy/…" />
-            </Field>
+            <Field label="URL de la fuente (opcional)"><input value={url} onChange={e => setUrl(e.target.value)} style={inp} placeholder="https://infocasas.com.uy/…" /></Field>
             <div style={{ marginTop: 12 }}>
               <Field label="Texto a analizar" hint="Pegá el contenido copiado del sitio, captura de pantalla con OCR, email o anuncio.">
-                <textarea value={texto} onChange={e => setTexto(e.target.value)} rows={8} style={{ ...inp, resize: "vertical" }} placeholder="Ej: &quot;Plan Plus de Infocasas: $1.500 por mes, 10 publicaciones destacadas, estadísticas premium…&quot;" />
+                <textarea value={texto} onChange={e => setTexto(e.target.value)} rows={8} style={{ ...inp, resize: "vertical" }} placeholder="Ej: &quot;Plan Plus de InfoCasas: $1.500 por mes, 10 publicaciones destacadas…&quot;" />
               </Field>
             </div>
             {error && <div style={{ marginTop: 10, color: C.red, fontSize: 12 }}>{error}</div>}
@@ -196,17 +397,11 @@ function ModalIA({ form, setForm, onGuardar, onClose }) {
               <Field label="Categoría"><select value={form.categoria} onChange={set("categoria")} style={inp}>{CATEGORIAS.map(c => <option key={c}>{c}</option>)}</select></Field>
               <Field label="Producto / Plan"><input value={form.producto} onChange={set("producto")} style={inp} /></Field>
               <Field label="Fecha"><input type="date" value={form.fecha} onChange={set("fecha")} style={inp} /></Field>
-              <Field label="Precio">
-                <input type="text" inputMode="numeric" value={form.precio} onChange={e => setForm(f => ({ ...f, precio: e.target.value.replace(/[^\d.]/g, "") }))} style={inp} />
-              </Field>
+              <Field label="Precio"><input type="text" inputMode="numeric" value={form.precio} onChange={e => setForm(f => ({ ...f, precio: e.target.value.replace(/[^\d.]/g, "") }))} style={inp} /></Field>
               <Field label="Moneda"><select value={form.moneda} onChange={set("moneda")} style={inp}><option value="UYU">UYU</option><option value="USD">USD</option></select></Field>
             </Grid2>
-            <div style={{ marginTop: 10 }}>
-              <Field label="Detalle"><textarea value={form.detalle} onChange={set("detalle")} rows={2} style={{ ...inp, resize: "vertical" }} /></Field>
-            </div>
-            <div style={{ marginTop: 10 }}>
-              <Field label="Notas"><textarea value={form.notas} onChange={set("notas")} rows={2} style={{ ...inp, resize: "vertical" }} /></Field>
-            </div>
+            <div style={{ marginTop: 10 }}><Field label="Detalle"><textarea value={form.detalle} onChange={set("detalle")} rows={2} style={{ ...inp, resize: "vertical" }} /></Field></div>
+            <div style={{ marginTop: 10 }}><Field label="Notas"><textarea value={form.notas} onChange={set("notas")} rows={2} style={{ ...inp, resize: "vertical" }} /></Field></div>
             <div style={{ marginTop: 8, fontSize: 11, color: C.gray500 }}>✨ Extraído por IA — revisá antes de guardar.</div>
           </>
         )}

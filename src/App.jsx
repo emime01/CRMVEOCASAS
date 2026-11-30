@@ -1038,7 +1038,7 @@ export default function App() {
     tareas:<Tareas tareas={tareas} setTareas={setTareas} currentUser={user} vistaInicial={inmoFiltro?.vista}/>,
     documentos:<Documentos documentos={documentos} setDocumentos={setDocumentos} currentUser={user}/>,
     presentaciones:<Presentaciones presentaciones={presentaciones} setPresentaciones={setPresentaciones} currentUser={user}/>,
-    competencias:<Competencias currentUser={user}/>,
+    competencias:<Competencias currentUser={user} prospectos={prospectos} cargarInmobiliarias={cargarProspectos}/>,
     config_ia:<ConfigIA currentUser={user}/>,
   };
 
