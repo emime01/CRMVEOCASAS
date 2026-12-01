@@ -1,0 +1,80 @@
+{
+  "portal": "gallito",
+  "nombre": "Gallito",
+  "fecha_extraccion": "2026-12-01T13:46:28.967Z",
+  "total": 24,
+  "inmobiliarias": [
+    {
+      "nombre": "RE/MAX Mar"
+    },
+    {
+      "nombre": "RE/MAX Conecta"
+    },
+    {
+      "nombre": "RE/MAX 360"
+    },
+    {
+      "nombre": "RE/MAX Gema"
+    },
+    {
+      "nombre": "RE/MAX 10"
+    },
+    {
+      "nombre": "RE/MAX Inside"
+    },
+    {
+      "nombre": "RE/MAX Real"
+    },
+    {
+      "nombre": "RE/MAX Rambla"
+    },
+    {
+      "nombre": "Onex"
+    },
+    {
+      "nombre": "Alejandro Chadarevian"
+    },
+    {
+      "nombre": "Ana Clara Sendic"
+    },
+    {
+      "nombre": "Cotesa"
+    },
+    {
+      "nombre": "Diego Maria del Rosario"
+    },
+    {
+      "nombre": "Abitat"
+    },
+    {
+      "nombre": "Antonio Marta"
+    },
+    {
+      "nombre": "Claudia Pereira"
+    },
+    {
+      "nombre": "Gabriel Piperno"
+    },
+    {
+      "nombre": "Inmobiliaria Platinum"
+    },
+    {
+      "nombre": "RF Inmobiliaria"
+    },
+    {
+      "nombre": "Carlos Iriarte"
+    },
+    {
+      "nombre": "Creel Bienes Raices"
+    },
+    {
+      "nombre": "Laura Ayerza"
+    },
+    {
+      "nombre": "Musto Propiedades"
+    },
+    {
+      "nombre": "Rivero y Degiorgis"
+    }
+  ]
+}

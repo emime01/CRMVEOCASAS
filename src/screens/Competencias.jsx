@@ -5,6 +5,7 @@ import { Card, Btn, Badge, Field, Grid2, Modal, ModalHeader, ModalBody, ModalFoo
 import { getAll } from "../firebase";
 import { COMPETIDORES, CATEGORIAS, nuevoRegistro, guardarCompetencia, eliminarCompetencia, extraerConIA } from "../competencias";
 import { PORTALES, INVESTIGACIONES, FILTROS_AMPLIACION, investigar, compararConClientes, guardarInforme, listarInformes, eliminarInforme, fusionarListas } from "../inteligencia";
+import { portalesUniverso, cruzarConClientes, resumenUniverso } from "../universo-competencia";
 import { exportarPDF } from "../exportar-informe";
 import { iaConfigurada } from "../ia";
 
@@ -38,7 +39,7 @@ function MarkdownSimple({ texto }) {
 }
 
 export default function Competencias({ currentUser, prospectos, cargarInmobiliarias }) {
-  const [tab, setTab] = useState("investigar");
+  const [tab, setTab] = useState("universo");
   const [iaOk, setIaOk] = useState(false);
   useEffect(() => { iaConfigurada().then(setIaOk); }, []);
   useEffect(() => { if (!prospectos && cargarInmobiliarias) cargarInmobiliarias(); }, []);
@@ -52,8 +53,9 @@ export default function Competencias({ currentUser, prospectos, cargarInmobiliar
         </div>
       </div>
 
-      <div style={{ display: "flex", gap: 2, borderBottom: `1px solid ${C.gray200}`, marginBottom: 18 }}>
+      <div style={{ display: "flex", gap: 2, borderBottom: `1px solid ${C.gray200}`, marginBottom: 18, flexWrap: "wrap" }}>
         {[
+          { id: "universo",   label: "🌐 Universo de portales" },
           { id: "investigar", label: "✨ Investigar con IA" },
           { id: "informes",   label: "Informes guardados" },
           { id: "registros",  label: "Registros manuales" },
@@ -71,9 +73,110 @@ export default function Competencias({ currentUser, prospectos, cargarInmobiliar
         </div>
       )}
 
+      {tab === "universo" && <Universo prospectos={prospectos || []} />}
       {tab === "investigar" && <Investigar currentUser={currentUser} prospectos={prospectos || []} iaOk={iaOk} />}
       {tab === "informes" && <Informes currentUser={currentUser} prospectos={prospectos || []} />}
       {tab === "registros" && <Registros currentUser={currentUser} />}
+    </div>
+  );
+}
+
+// ─── UNIVERSO DE PORTALES (datos precargados) ────────────────────────
+function Universo({ prospectos }) {
+  const [portalId, setPortalId] = useState("infocasas");
+  const [filtro, setFiltro] = useState("todos"); // todos | leads | clientes
+  const [busqueda, setBusqueda] = useState("");
+  const resumen = resumenUniverso(prospectos);
+  const portales = portalesUniverso();
+  const portal = portales.find(p => p.id === portalId) || portales[0];
+  const cruce = cruzarConClientes(portal, prospectos);
+  const filtrada = cruce.filter(c => {
+    if (filtro === "leads" && c.cliente) return false;
+    if (filtro === "clientes" && !c.cliente) return false;
+    if (busqueda && !c.nombre.toLowerCase().includes(busqueda.toLowerCase())) return false;
+    return true;
+  });
+
+  const exportarUniverso = () => {
+    // Genera un HTML con todas las inmobiliarias del portal, cruzadas
+    const leads = cruce.filter(c => !c.cliente);
+    const clientes = cruce.filter(c => c.cliente);
+    const data = {
+      titulo: `Universo de ${portal.nombre} — ${cruce.length} inmobiliarias`,
+      inmobiliariasUnicas: cruce.map(c => c.nombre),
+      comparadas: cruce.map(c => ({ nombre: c.nombre, cliente: c.cliente, matchCon: c.matchCon })),
+      ultimoTexto: `**${cruce.length}** inmobiliarias detectadas en ${portal.nombre}.
+- **Potenciales leads**: ${leads.length} (no están en nuestra base).
+- **Ya clientes/prospectos**: ${clientes.length}.
+
+Fuente: ${portal.url}
+Extraído el ${new Date(portal.fecha_extraccion).toLocaleDateString("es-UY", { day: "numeric", month: "long", year: "numeric" })}.`,
+      fuentes: [{ url: portal.url, titulo: `${portal.nombre} — Directorio de inmobiliarias` }],
+      creado_el: new Date().toISOString(),
+    };
+    exportarPDF(data);
+  };
+
+  return (
+    <div>
+      {/* Resumen por portal */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(220px,100%),1fr))", gap: 10, marginBottom: 18 }}>
+        {resumen.map(r => (
+          <button key={r.id} onClick={() => setPortalId(r.id)}
+            style={{
+              textAlign: "left", padding: 14, borderRadius: 10, cursor: "pointer",
+              border: `2px solid ${portalId === r.id ? C.red : C.gray200}`,
+              background: portalId === r.id ? "#FFF6F7" : "white",
+              fontFamily: "inherit",
+            }}>
+            <div style={{ fontSize: 10, fontWeight: 700, color: r.color, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 }}>{r.nombre}</div>
+            <div style={{ fontSize: 24, fontWeight: 800, color: C.black }}>{r.total}</div>
+            <div style={{ fontSize: 11, color: C.gray500 }}>inmobiliarias</div>
+            <div style={{ marginTop: 6, fontSize: 11 }}>
+              <span style={{ color: C.red, fontWeight: 700 }}>{r.leads} leads</span>
+              <span style={{ color: C.gray400 }}> · {r.clientes} clientes</span>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {/* Explicación */}
+      <div style={{ padding: "10px 14px", background: "#F0F9FF", border: "1px solid #60A5FA", borderRadius: 8, fontSize: 12, color: "#0369A1", marginBottom: 14 }}>
+        Base extraída directamente del directorio público de <strong>{portal.nombre}</strong> el {new Date(portal.fecha_extraccion).toLocaleDateString("es-UY", { day: "numeric", month: "long" })}. Se compara automáticamente contra tus inmobiliarias.
+      </div>
+
+      {/* Toolbar */}
+      <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap", alignItems: "center" }}>
+        <input placeholder="Buscar por nombre…" value={busqueda} onChange={e => setBusqueda(e.target.value)}
+          style={{ ...inp, width: 220 }} />
+        <Btn size="sm" variant={filtro === "todos" ? "primary" : "outline"} onClick={() => setFiltro("todos")}>Todos ({cruce.length})</Btn>
+        <Btn size="sm" variant={filtro === "leads" ? "primary" : "outline"} onClick={() => setFiltro("leads")}>Leads ({cruce.filter(c => !c.cliente).length})</Btn>
+        <Btn size="sm" variant={filtro === "clientes" ? "primary" : "outline"} onClick={() => setFiltro("clientes")}>Clientes ({cruce.filter(c => c.cliente).length})</Btn>
+        <div style={{ flex: 1 }} />
+        <Btn size="sm" onClick={exportarUniverso}>📄 PDF</Btn>
+      </div>
+
+      {/* Lista */}
+      <div style={{ background: C.white, border: `1px solid ${C.gray200}`, borderRadius: 10, overflow: "hidden" }}>
+        <div style={{ maxHeight: 520, overflowY: "auto" }}>
+          {filtrada.length === 0
+            ? <div style={{ padding: 24, textAlign: "center", color: C.gray500 }}>Sin resultados</div>
+            : filtrada.map((c, i) => (
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderBottom: i < filtrada.length - 1 ? `1px solid ${C.gray100}` : "none", background: c.cliente ? "#F0FDF4" : "white" }}>
+                <span style={{ flex: 1, fontSize: 13, color: C.black, fontWeight: c.cliente ? 400 : 600 }}>{c.nombre}</span>
+                {c.cliente
+                  ? <span style={{ fontSize: 11, color: "#10B981", fontWeight: 600 }}>✓ Ya cliente</span>
+                  : <span style={{ fontSize: 11, color: C.red, fontWeight: 700, padding: "2px 10px", borderRadius: 10, background: "#FEE5E8" }}>LEAD</span>}
+                {c.url && <a href={c.url} target="_blank" rel="noreferrer" style={{ color: C.gray400, textDecoration: "none", fontSize: 12 }}>↗</a>}
+              </div>
+            ))}
+        </div>
+      </div>
+      {cruce.length > 0 && (
+        <div style={{ marginTop: 10, fontSize: 11, color: C.gray500, textAlign: "right" }}>
+          Mostrando {filtrada.length} de {cruce.length} · fuente: <a href={portal.url} target="_blank" rel="noreferrer" style={{ color: C.red }}>{portal.url}</a>
+        </div>
+      )}
     </div>
   );
 }

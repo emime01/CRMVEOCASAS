@@ -1,0 +1,3048 @@
+{
+  "portal": "infocasas",
+  "nombre": "InfoCasas",
+  "fecha_extraccion": "2026-12-01T13:43:50.504Z",
+  "total": 760,
+  "inmobiliarias": [
+    {
+      "nombre": "Citrino Bienes Raíces & Administraciones",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175572099-citrino-bienes-raices-administraciones"
+    },
+    {
+      "nombre": "D´Angelo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173556209-dangelo-propiedades"
+    },
+    {
+      "nombre": "KR Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/913161-kr-propiedades"
+    },
+    {
+      "nombre": "01 Libertador",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175918837-01-libertador"
+    },
+    {
+      "nombre": "01 Sync",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175918705-01-sync"
+    },
+    {
+      "nombre": "01 Vista",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175916010-01-vista"
+    },
+    {
+      "nombre": "2A Gestion Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177429377-2a-gestion-inmobiliaria"
+    },
+    {
+      "nombre": "A.C.R. Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/189161-acr-inmobiliaria"
+    },
+    {
+      "nombre": "A.M.B. PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/153854-amb-propiedades"
+    },
+    {
+      "nombre": "ACSA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/398-acsa"
+    },
+    {
+      "nombre": "ADD Ltda. Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173010333-add-ltda-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "AEU Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175410217-aeu-real-estate"
+    },
+    {
+      "nombre": "AGRACIADA PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176030834-agraciada-propiedades"
+    },
+    {
+      "nombre": "AHORA Grupo Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/298172-ahora-grupo-inmobiliario"
+    },
+    {
+      "nombre": "AIRE Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175724849-aire-inmobiliaria"
+    },
+    {
+      "nombre": "ALDA Group",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/452716-alda-group"
+    },
+    {
+      "nombre": "ALEJANDRA BASIGALUZ PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/203-alejandra-basigaluz-propiedades"
+    },
+    {
+      "nombre": "ALHAMBRA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/61728-alhambra"
+    },
+    {
+      "nombre": "ALIANZA INMOBILIARIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176069941-alianza-inmobiliaria"
+    },
+    {
+      "nombre": "ALIROCA tu casa",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175185210-aliroca-tu-casa"
+    },
+    {
+      "nombre": "ALVARO DELFINO Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173990887-alvaro-delfino-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "ANEXA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176426736-anexa"
+    },
+    {
+      "nombre": "AQUI TECHO",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/154060-aqui-techo"
+    },
+    {
+      "nombre": "ARENYS PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/317-arenys-propiedades"
+    },
+    {
+      "nombre": "ARKADIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/142847-arkadia"
+    },
+    {
+      "nombre": "ARQ",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/10668-arq"
+    },
+    {
+      "nombre": "ARS INMOBILIARIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/7540-ars-inmobiliaria"
+    },
+    {
+      "nombre": "AV GLOBAL ASIST",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173775432-av-global-asist"
+    },
+    {
+      "nombre": "AVALLE",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/592756-avalle"
+    },
+    {
+      "nombre": "AVENIR Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173608385-avenir-inmobiliaria"
+    },
+    {
+      "nombre": "Abacos Inmobiliaria S.R.L",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/594585-abacos-inmobiliaria-srl"
+    },
+    {
+      "nombre": "Abal & Rubio   Boutique Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/324-abal-rubio-boutique-inmobiliaria"
+    },
+    {
+      "nombre": "Abate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/14-abate"
+    },
+    {
+      "nombre": "Abril",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/651776-abril"
+    },
+    {
+      "nombre": "Abril Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/496-abril-bienes-raices"
+    },
+    {
+      "nombre": "Acacia Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/36673-acacia-propiedades"
+    },
+    {
+      "nombre": "Acrux",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175318672-acrux"
+    },
+    {
+      "nombre": "Actitud Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/162099-actitud-propiedades"
+    },
+    {
+      "nombre": "Activo inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173334687-activo-inmobiliario"
+    },
+    {
+      "nombre": "Administraciones DIRI",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/44060-administraciones-diri"
+    },
+    {
+      "nombre": "Administración Médanos",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/840494-administracion-medanos"
+    },
+    {
+      "nombre": "Adriana Martinez",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/64572-adriana-martinez"
+    },
+    {
+      "nombre": "Adriana Martinez",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175763716-adriana-martinez"
+    },
+    {
+      "nombre": "Adriana Sordo  COTESA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/158715-adriana-sordo-cotesa"
+    },
+    {
+      "nombre": "Afford Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/261294-afford-propiedades"
+    },
+    {
+      "nombre": "Afilia Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/29922-afilia-propiedades"
+    },
+    {
+      "nombre": "Agoglia & Asociado  Negocios Inmobiliarios.",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173604190-agoglia-asociado-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "AgroPunta",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/320098-agropunta"
+    },
+    {
+      "nombre": "Aguilera Inmuebles",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/306944-aguilera-inmuebles"
+    },
+    {
+      "nombre": "Ahlers negocios inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177229574-ahlers-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "AiV",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/521229-aiv"
+    },
+    {
+      "nombre": "Air Administración",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173678104-air-administracion"
+    },
+    {
+      "nombre": "Aishemberg Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176962135-aishemberg-real-estate"
+    },
+    {
+      "nombre": "Aixa Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/192-aixa-real-estate"
+    },
+    {
+      "nombre": "Al Mar Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177367754-al-mar-real-estate"
+    },
+    {
+      "nombre": "Alejandra Meikle Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176527935-alejandra-meikle-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Alejandra Zapata",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/5622-alejandra-zapata"
+    },
+    {
+      "nombre": "Alen Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/264-alen-propiedades"
+    },
+    {
+      "nombre": "Alfarero Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245663-alfarero-propiedades"
+    },
+    {
+      "nombre": "Alicia Lopez Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/112241-alicia-lopez-propiedades"
+    },
+    {
+      "nombre": "Alicia Rubio Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/50-alicia-rubio-propiedades"
+    },
+    {
+      "nombre": "All in One Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/452983-all-in-one-propiedades"
+    },
+    {
+      "nombre": "Alliance Group Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/160-alliance-group-real-estate"
+    },
+    {
+      "nombre": "Alma Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177320590-alma-real-estate"
+    },
+    {
+      "nombre": "Alsic Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/488511-alsic-propiedades"
+    },
+    {
+      "nombre": "Altea Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/116202-altea-propiedades"
+    },
+    {
+      "nombre": "Altia bienes raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/343334-altia-bienes-raices"
+    },
+    {
+      "nombre": "Altitud Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173992537-altitud-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Altius Group",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/59230-altius-group"
+    },
+    {
+      "nombre": "AltoSur Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/58782-altosur-bienes-raices"
+    },
+    {
+      "nombre": "Altura Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173896511-altura-inmobiliaria"
+    },
+    {
+      "nombre": "Alvez Pereira Negocios inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177406235-alvez-pereira-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Alvicor Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/208360-alvicor-propiedades"
+    },
+    {
+      "nombre": "Amavis Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/121389-amavis-inmobiliaria"
+    },
+    {
+      "nombre": "Amaya propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175819512-amaya-propiedades"
+    },
+    {
+      "nombre": "Ambito Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/419282-ambito-propiedades"
+    },
+    {
+      "nombre": "Americana Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/110845-americana-inmobiliaria"
+    },
+    {
+      "nombre": "Ana Losada Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/233-ana-losada-propiedades"
+    },
+    {
+      "nombre": "Andrés Benítez Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176805754-andres-benitez-inmobiliaria"
+    },
+    {
+      "nombre": "Anfil",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/141-anfil"
+    },
+    {
+      "nombre": "Anfitrion Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176775602-anfitrion-bienes-raices"
+    },
+    {
+      "nombre": "Angenscheidt Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/6075-angenscheidt-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Ansina Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/801233-ansina-propiedades"
+    },
+    {
+      "nombre": "Antonini Sánchez bienes raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175664160-antonini-sanchez-bienes-raices"
+    },
+    {
+      "nombre": "Antonio Mieres Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/251-antonio-mieres-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Anval",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/25441-anval"
+    },
+    {
+      "nombre": "Arbol Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/34583-arbol-propiedades"
+    },
+    {
+      "nombre": "Area Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173241652-area-propiedades"
+    },
+    {
+      "nombre": "Arellano Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173224178-arellano-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Ares Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/489546-ares-inmobiliaria"
+    },
+    {
+      "nombre": "Argenti Remates, Tasaciones y Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177033602-argenti-remates-tasaciones-y-propiedades"
+    },
+    {
+      "nombre": "Arkasa Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/599512-arkasa-propiedades"
+    },
+    {
+      "nombre": "Arquibrokers Servicios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/114651-arquibrokers-servicios-inmobiliarios"
+    },
+    {
+      "nombre": "Arte Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/17716-arte-propiedades"
+    },
+    {
+      "nombre": "Arteaga Hill",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173614966-arteaga-hill"
+    },
+    {
+      "nombre": "Astra Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177322831-astra-propiedades"
+    },
+    {
+      "nombre": "Astray Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/260546-astray-propiedades"
+    },
+    {
+      "nombre": "Astro Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/281449-astro-bienes-raices"
+    },
+    {
+      "nombre": "Atlantic South Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173608395-atlantic-south-real-estate"
+    },
+    {
+      "nombre": "Auditem",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176477155-auditem"
+    },
+    {
+      "nombre": "Augusto",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175330969-augusto"
+    },
+    {
+      "nombre": "Aura Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175834225-aura-inmobiliarios"
+    },
+    {
+      "nombre": "Austral Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173379432-austral-propiedades"
+    },
+    {
+      "nombre": "Axon",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173501054-axon"
+    },
+    {
+      "nombre": "BA Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177390730-ba-real-estate"
+    },
+    {
+      "nombre": "BALDERAMOS & NOBLEGA BIENES RAICES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173768964-balderamos-noblega-bienes-raices"
+    },
+    {
+      "nombre": "BAP Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/75008-bap-real-estate"
+    },
+    {
+      "nombre": "BEG Desarrollos Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/330033-beg-desarrollos-inmobiliarios"
+    },
+    {
+      "nombre": "BELVEDERE PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/496181-belvedere-propiedades"
+    },
+    {
+      "nombre": "BH propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/267743-bh-propiedades"
+    },
+    {
+      "nombre": "BM REAL ESTATE",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177310375-bm-real-estate"
+    },
+    {
+      "nombre": "BROKER Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/140802-broker-bienes-raices"
+    },
+    {
+      "nombre": "BRUNO LIMONGI",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/43495-bruno-limongi"
+    },
+    {
+      "nombre": "BUILDING PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/16875-building-propiedades"
+    },
+    {
+      "nombre": "Bahamonde Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/151-bahamonde-propiedades"
+    },
+    {
+      "nombre": "Banchero Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177445055-banchero-real-estate"
+    },
+    {
+      "nombre": "Barbarian Arq. Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/353332-barbarian-arq-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Barbaro Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/458394-barbaro-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Baridón Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173658224-baridon-propiedades"
+    },
+    {
+      "nombre": "Barnes Uruguay",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173660399-barnes-uruguay"
+    },
+    {
+      "nombre": "Barsukoff & Sons Real Estate Agency",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174944313-barsukoff-sons-real-estate-agency"
+    },
+    {
+      "nombre": "Bartke Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175206600-bartke-inmobiliaria"
+    },
+    {
+      "nombre": "Bavastro Rematadores (Bienes Raices)",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173695049-bavastro-rematadores-bienes-raices"
+    },
+    {
+      "nombre": "BePOS Agencia de Ventas",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173201145-bepos-agencia-de-ventas"
+    },
+    {
+      "nombre": "Bea Lareo REAL ESTATE in Uruguay",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175300122-bea-lareo-real-estate-in-uruguay"
+    },
+    {
+      "nombre": "Beba Páez Vilaró",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/279-beba-paez-vilaro"
+    },
+    {
+      "nombre": "Berardi Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173427829-berardi-propiedades"
+    },
+    {
+      "nombre": "Beroki & asoc.",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176317233-beroki-asoc"
+    },
+    {
+      "nombre": "Betina Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175747181-betina-inmobiliaria"
+    },
+    {
+      "nombre": "Beyhaut Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173904902-beyhaut-propiedades"
+    },
+    {
+      "nombre": "Biarritz Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173509023-biarritz-propiedades"
+    },
+    {
+      "nombre": "Bidondo&Asociados",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/462641-bidondoasociados"
+    },
+    {
+      "nombre": "Bien Seguro",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/190-bien-seguro"
+    },
+    {
+      "nombre": "Bilbo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/306468-bilbo-propiedades"
+    },
+    {
+      "nombre": "Birnbach Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177363646-birnbach-real-estate"
+    },
+    {
+      "nombre": "Bon Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176283692-bon-estate"
+    },
+    {
+      "nombre": "Bona",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/69114-bona"
+    },
+    {
+      "nombre": "Bonfrisco negocios inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/154040-bonfrisco-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Boston Clarks Inmuebles",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/170884-boston-clarks-inmuebles"
+    },
+    {
+      "nombre": "Bottero Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/535428-bottero-propiedades"
+    },
+    {
+      "nombre": "Braglia",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/250-braglia"
+    },
+    {
+      "nombre": "Braun & Puentes",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173366317-braun-puentes"
+    },
+    {
+      "nombre": "Brick Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173212633-brick-propiedades"
+    },
+    {
+      "nombre": "Brickell Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/502637-brickell-inmobiliarios"
+    },
+    {
+      "nombre": "Brokelia",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175218472-brokelia"
+    },
+    {
+      "nombre": "Brumar Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174931428-brumar-propiedades"
+    },
+    {
+      "nombre": "Bruno & Brun Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/464-bruno-brun-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Bull Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176191834-bull-propiedades"
+    },
+    {
+      "nombre": "Buysan Real Estate B",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/52-buysan-real-estate-b"
+    },
+    {
+      "nombre": "C5 Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/342-c5-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "CAETANO Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/694874-caetano-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "CAMPOS Y CHACRAS DE URUGUAY",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176981494-campos-y-chacras-de-uruguay"
+    },
+    {
+      "nombre": "CARIDE Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/168615-caride-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "CASAGRANDE",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/268884-casagrande"
+    },
+    {
+      "nombre": "CASATROJA NEGOCIOS INMOBILIARIOS",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/103-casatroja-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "CENTRAL",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/4776-central"
+    },
+    {
+      "nombre": "CK Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/501410-ck-propiedades"
+    },
+    {
+      "nombre": "CLICK INMOBILIARIO",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/571275-click-inmobiliario"
+    },
+    {
+      "nombre": "CM Empresas y Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176514443-cm-empresas-y-propiedades"
+    },
+    {
+      "nombre": "CONCRETO INMOBILIARIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175699827-concreto-inmobiliaria"
+    },
+    {
+      "nombre": "COSTAS DEL ESTE REAL ESTATE",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/533866-costas-del-este-real-estate"
+    },
+    {
+      "nombre": "COVELLO INTERNATIONAL",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/210-covello-international"
+    },
+    {
+      "nombre": "CTP Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176566192-ctp-real-estate"
+    },
+    {
+      "nombre": "CTP Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177280246-ctp-real-estate"
+    },
+    {
+      "nombre": "CUSTODIO PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173990012-custodio-propiedades"
+    },
+    {
+      "nombre": "CV Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176656317-cv-bienes-raices"
+    },
+    {
+      "nombre": "Cabodevilla Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176030818-cabodevilla-real-estate"
+    },
+    {
+      "nombre": "Cadenas Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/37791-cadenas-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Cadenazzi",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176856715-cadenazzi"
+    },
+    {
+      "nombre": "Campiglia C",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/18-campiglia-c"
+    },
+    {
+      "nombre": "Capital Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/638880-capital-propiedades"
+    },
+    {
+      "nombre": "Capital Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/405-capital-real-estate"
+    },
+    {
+      "nombre": "Carla Farina Emprendimientos Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/613557-carla-farina-emprendimientos-inmobiliarios"
+    },
+    {
+      "nombre": "Carmel Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/138-carmel-inmobiliaria"
+    },
+    {
+      "nombre": "Caro Nuñez Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/872729-caro-nunez-bienes-raices"
+    },
+    {
+      "nombre": "Carolina Koyounian Servicios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/143092-carolina-koyounian-servicios-inmobiliarios"
+    },
+    {
+      "nombre": "Casa Nostra",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/747-casa-nostra"
+    },
+    {
+      "nombre": "Casa Victorica",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/37-casa-victorica"
+    },
+    {
+      "nombre": "Casablanca",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/33889-casablanca"
+    },
+    {
+      "nombre": "Casashub",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177303674-casashub"
+    },
+    {
+      "nombre": "Castelli Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/339588-castelli-propiedades"
+    },
+    {
+      "nombre": "Castelló Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/148900-castello-inmobiliaria"
+    },
+    {
+      "nombre": "Catañy propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/303286-catany-propiedades"
+    },
+    {
+      "nombre": "Cecilia Vincent Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/56-cecilia-vincent-propiedades"
+    },
+    {
+      "nombre": "Cedrés & Zignago",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/28762-cedres-zignago"
+    },
+    {
+      "nombre": "Century 21 Premier",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173794560-century-21-premier"
+    },
+    {
+      "nombre": "Century 21 Vision Urbana",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176939709-century-21-vision-urbana"
+    },
+    {
+      "nombre": "Check House",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176492809-checkhouse"
+    },
+    {
+      "nombre": "Chevalier Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/492089-chevalier-propiedades"
+    },
+    {
+      "nombre": "Ciampinelli Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173880167-ciampinelli-propiedades"
+    },
+    {
+      "nombre": "Circulo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173545763-circulo-propiedades"
+    },
+    {
+      "nombre": "Citrea Group",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173847055-citrea-group"
+    },
+    {
+      "nombre": "Class Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173700720-class-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Claudia Stolowicz   Agente Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173375883-claudia-stolowicz-agente-inmobiliario"
+    },
+    {
+      "nombre": "Colliers",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175330380-colliers"
+    },
+    {
+      "nombre": "Colmena Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/59163-colmena-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Colucci Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/153761-colucci-propiedades"
+    },
+    {
+      "nombre": "Confianza Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173232544-confianza-propiedades"
+    },
+    {
+      "nombre": "Continents",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176885874-continents"
+    },
+    {
+      "nombre": "Cristina OTTONELLO negocios inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177124869-cristina-ottonello-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Cánepa & Cánepa",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/94-canepa-canepa"
+    },
+    {
+      "nombre": "D&D",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/333074-dd"
+    },
+    {
+      "nombre": "DAGMAR INMOBILIARIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173485547-dagmar-inmobiliaria"
+    },
+    {
+      "nombre": "DEL PUERTO PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/116527-del-puerto-propiedades"
+    },
+    {
+      "nombre": "DELMARE",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177027772-delmare"
+    },
+    {
+      "nombre": "DELPINO Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/132465-delpino-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "DEVIA Administración",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174001333-devia-administracion"
+    },
+    {
+      "nombre": "DIB",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/249-dib"
+    },
+    {
+      "nombre": "DIONI STUART & ASOC.",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173862716-dioni-stuart-asoc"
+    },
+    {
+      "nombre": "DOMUS",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173211740-domus"
+    },
+    {
+      "nombre": "DRC Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/863103-drc-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "DREAMPROP",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/275370-dreamprop"
+    },
+    {
+      "nombre": "Dampiere Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176878891-dampiere-propiedades"
+    },
+    {
+      "nombre": "Daniela Suarez Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/229-daniela-suarez-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Daver Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/56114-daver-inmobiliaria"
+    },
+    {
+      "nombre": "Davitian Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/269958-davitian-propiedades"
+    },
+    {
+      "nombre": "Deambrosis y Cia. Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/78-deambrosis-y-cia-real-estate"
+    },
+    {
+      "nombre": "Del Rey Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/328559-del-rey-propiedades"
+    },
+    {
+      "nombre": "Delsur Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173961310-delsur-propiedades"
+    },
+    {
+      "nombre": "Demir Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176081961-demir-propiedades"
+    },
+    {
+      "nombre": "Desarrollo Agropecuario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173150029-desarrollo-agropecuario"
+    },
+    {
+      "nombre": "Desarrollo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/148-desarrollo-propiedades"
+    },
+    {
+      "nombre": "Dhaus Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173608479-dhaus-real-estate"
+    },
+    {
+      "nombre": "Dra. Elizabeth Hambrook",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/340-dra-elizabeth-hambrook"
+    },
+    {
+      "nombre": "DÍAZ MOSCA Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173541212-diaz-mosca-propiedades"
+    },
+    {
+      "nombre": "EDELWEISS",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177303697-edelweiss"
+    },
+    {
+      "nombre": "EDI y asociados",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177010764-edi-y-asociados"
+    },
+    {
+      "nombre": "EGUREN   Asesora inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173866699-eguren-asesora-inmobiliaria"
+    },
+    {
+      "nombre": "EKOS NEGOCIOS INMOBILIARIOS",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/128239-ekos-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "ENTORNO",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174007552-entorno"
+    },
+    {
+      "nombre": "EXA Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/1126-exa-propiedades"
+    },
+    {
+      "nombre": "Eastside real estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177345448-eastside-real-estate"
+    },
+    {
+      "nombre": "Echart Operadores Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176978895-echart-operadores-inmobiliarios"
+    },
+    {
+      "nombre": "Eduardo Pedoja",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/151406-eduardo-pedoja"
+    },
+    {
+      "nombre": "El Hornero Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175798322-el-hornero-propiedades"
+    },
+    {
+      "nombre": "Eliana Schutz Servicios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/118473-eliana-schutz-servicios-inmobiliarios"
+    },
+    {
+      "nombre": "Elizabeth Cristinis",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/26446-elizabeth-cristinis"
+    },
+    {
+      "nombre": "Emiliano Pedrozo Inversiones Inmobiliarias Punta del Este",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/112088-emiliano-pedrozo-inversiones-inmobiliarias-punta-del-este"
+    },
+    {
+      "nombre": "Entre Lagos Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176403731-entre-lagos-bienes-raices"
+    },
+    {
+      "nombre": "Entremares Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175314062-entremares-real-estate"
+    },
+    {
+      "nombre": "Equilibrio",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/289-equilibrio"
+    },
+    {
+      "nombre": "Equipo Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176001116-equipo-inmobiliario"
+    },
+    {
+      "nombre": "Equipo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/142243-equipo-propiedades"
+    },
+    {
+      "nombre": "Escribania de la Costa Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/206-escribania-de-la-costa-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Espacio Tres",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/296-espacio-tres"
+    },
+    {
+      "nombre": "Esther Vázquez Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176825862-esther-vazquez-bienes-raices"
+    },
+    {
+      "nombre": "Estilo Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173817279-estilo-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Estudio ADM",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/883204-estudio-adm"
+    },
+    {
+      "nombre": "Estudio Azul Negocios Inmobiliarios S.R.L",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176232381-estudio-azul-negocios-inmobiliarios-srl"
+    },
+    {
+      "nombre": "Estudio Clinicas",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/487962-estudio-clinicas"
+    },
+    {
+      "nombre": "Estudio Fain",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175887277-estudio-fain"
+    },
+    {
+      "nombre": "Estudio Jurídico Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177281437-estudio-juridico-propiedades"
+    },
+    {
+      "nombre": "Estudio Ruben Alvarez",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/123865-estudio-ruben-alvarez"
+    },
+    {
+      "nombre": "Estudio SM",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/208555-estudio-sm"
+    },
+    {
+      "nombre": "EstudioAlto",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173623402-estudioalto"
+    },
+    {
+      "nombre": "Estudio`s Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/495254-estudios-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Etcheverry Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/10-etcheverry-inmobiliaria"
+    },
+    {
+      "nombre": "Ethos Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173800613-ethos-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Etxe Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/330123-etxe-bienes-raices"
+    },
+    {
+      "nombre": "Eva Park Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/42606-eva-park-bienes-raices"
+    },
+    {
+      "nombre": "Everest Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/518811-everest-real-estate"
+    },
+    {
+      "nombre": "FACHOLA PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/598568-fachola-propiedades"
+    },
+    {
+      "nombre": "FDS INMUEBLES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173779785-fds-inmuebles"
+    },
+    {
+      "nombre": "FERBER Y ZUMARAN",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/122103-ferber-y-zumaran"
+    },
+    {
+      "nombre": "FERREIRO PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/9502-ferreiro-propiedades"
+    },
+    {
+      "nombre": "FIKA Invest",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/5430-fika-invest"
+    },
+    {
+      "nombre": "FINCAS DEL ESTE",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/599681-fincas-del-este"
+    },
+    {
+      "nombre": "FORJAN Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173920003-forjan-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "FSA Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175470654-fsa-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Facilroom",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177449963-facilroom"
+    },
+    {
+      "nombre": "Falero Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/53-falero-propiedades"
+    },
+    {
+      "nombre": "Faro Grupo Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/113054-faro-grupo-inmobiliario"
+    },
+    {
+      "nombre": "Fernanda Meharu Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/911718-fernanda-meharu-propiedades"
+    },
+    {
+      "nombre": "Fernandez Brena Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/26375-fernandez-brena-propiedades"
+    },
+    {
+      "nombre": "Fernandez Delfin",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176659579-fernandez-delfin"
+    },
+    {
+      "nombre": "Fernando Granotich Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/349574-fernando-granotich-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Ferrari Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173086802-ferrari-propiedades"
+    },
+    {
+      "nombre": "Ferreira Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/350458-ferreira-propiedades"
+    },
+    {
+      "nombre": "FincasUy",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/40764-fincasuy"
+    },
+    {
+      "nombre": "Florencia Boado Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177041586-florencia-boado-inmobiliaria"
+    },
+    {
+      "nombre": "Focus",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/35007-focus"
+    },
+    {
+      "nombre": "Fortia House Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177097286-fortia-house-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Francisco zapata propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175319317-francisco-zapata-propiedades"
+    },
+    {
+      "nombre": "Franco Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/17-franco-inmobiliaria"
+    },
+    {
+      "nombre": "Frei Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177384942-frei-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "a369 PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173504000-a369-propiedades"
+    },
+    {
+      "nombre": "⁠Smehaus Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176828958-smehaus-propiedades"
+    },
+    {
+      "nombre": "GABAL Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/440938-gabal-inmobiliaria"
+    },
+    {
+      "nombre": "GALE PROPIEDADES & ESCRIBANIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173441013-gale-propiedades-escribania"
+    },
+    {
+      "nombre": "GAUDÍ Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/309124-gaudi-propiedades"
+    },
+    {
+      "nombre": "GIRO INMOBILIARIO",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176391416-giro-inmobiliario"
+    },
+    {
+      "nombre": "GONZALEZ BROKERS",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/24748-gonzalez-brokers"
+    },
+    {
+      "nombre": "GTres Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173160210-gtres-bienes-raices"
+    },
+    {
+      "nombre": "GULIAK NEGOCIOS INMOBILIARIOS",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/119470-guliak-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Galia",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/1128-galia"
+    },
+    {
+      "nombre": "Galvizzi Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/895592-galvizzi-propiedades"
+    },
+    {
+      "nombre": "Garin Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173455108-garin-propiedades"
+    },
+    {
+      "nombre": "Gary + Experiencias Inmobiliarias",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175267074-gary-experiencias-inmobiliarias"
+    },
+    {
+      "nombre": "Gasalla Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/245-gasalla-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Giacomino Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177421392-giacomino-propiedades"
+    },
+    {
+      "nombre": "Gianelli Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175472248-gianelli-propiedades"
+    },
+    {
+      "nombre": "Gloria Inzaurralde Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175328014-gloria-inzaurralde-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Golden Key Brokers",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/796631-golden-key-brokers"
+    },
+    {
+      "nombre": "Golden Proyectos Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/601610-golden-proyectos-inmobiliarios"
+    },
+    {
+      "nombre": "Gonzalo Arbulo Re/Max",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174519563-gonzalo-arbulo-remax"
+    },
+    {
+      "nombre": "González & Vieta Estudio Inmobiliario y Notarial",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/719703-gonzalez-vieta-estudio-inmobiliario-y-notarial"
+    },
+    {
+      "nombre": "Good Luck Inversiones",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177363850-good-luck-inversiones"
+    },
+    {
+      "nombre": "Grassi Sosa Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/349-grassi-sosa-bienes-raices"
+    },
+    {
+      "nombre": "Grow Inversiones Inmobiliarias",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/261-grow-inversiones-inmobiliarias"
+    },
+    {
+      "nombre": "Grupo Alkimia Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177304191-grupo-alkimia-propiedades"
+    },
+    {
+      "nombre": "Grupo Alto Impacto",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173604021-grupo-alto-impacto"
+    },
+    {
+      "nombre": "Grupo Arco",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174981900-grupo-arco"
+    },
+    {
+      "nombre": "Grupo Atenea Uruguay Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/29396-grupo-atenea-uruguay-propiedades"
+    },
+    {
+      "nombre": "Grupo Aurora",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173832966-grupo-aurora"
+    },
+    {
+      "nombre": "Grupo Canval",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173608444-grupo-canval"
+    },
+    {
+      "nombre": "Grupo Mutter",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177044563-grupo-mutter"
+    },
+    {
+      "nombre": "Grupo Ocho",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176669727-grupo-ocho"
+    },
+    {
+      "nombre": "Grupo Valmaro",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176403058-grupovalmaro"
+    },
+    {
+      "nombre": "Guerra.uy",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/603644-guerrauy"
+    },
+    {
+      "nombre": "Guzzini Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/153016-guzzini-propiedades"
+    },
+    {
+      "nombre": "GyGAsesoresInmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/298718-gygasesoresinmobiliarios"
+    },
+    {
+      "nombre": "HAUZEN Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173021823-hauzen-real-estate"
+    },
+    {
+      "nombre": "HOLOS bienes raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176929374-holos-bienes-raices"
+    },
+    {
+      "nombre": "HOUSING",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/70601-housing"
+    },
+    {
+      "nombre": "HSA Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/534256-hsa-propiedades"
+    },
+    {
+      "nombre": "HUS inversiones inmobiliarias",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/119496-hus-inversiones-inmobiliarias"
+    },
+    {
+      "nombre": "Haskwon S.R.L.",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/333153-haskwon-srl"
+    },
+    {
+      "nombre": "Haus Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176522668-haus-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Heimat Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173658581-heimat-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Hermida Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/153998-hermida-propiedades"
+    },
+    {
+      "nombre": "Herrera Camarano Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173890367-herrera-camarano-real-estate"
+    },
+    {
+      "nombre": "High Standards SRL",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177359529-high-standards-srl"
+    },
+    {
+      "nombre": "Home Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177109946-home-real-estate"
+    },
+    {
+      "nombre": "Home2go",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/160830-home2go"
+    },
+    {
+      "nombre": "Horus Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173608447-horus-propiedades"
+    },
+    {
+      "nombre": "Hughes & Rienzi",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/6-hughes-rienzi"
+    },
+    {
+      "nombre": "INGAR",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/178548-ingar"
+    },
+    {
+      "nombre": "INMOBILIARIA BOUTIQUE",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/116715-inmobiliaria-boutique"
+    },
+    {
+      "nombre": "INMOBILIARIA CETRANGOLO",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/458386-inmobiliaria-cetrangolo"
+    },
+    {
+      "nombre": "INMOBILIARIA DOBAL",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/261006-inmobiliaria-dobal"
+    },
+    {
+      "nombre": "INMOBILIARIA GOLF",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/212-inmobiliaria-golf"
+    },
+    {
+      "nombre": "INMOBILIARIA IBIZA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/116863-inmobiliaria-ibiza"
+    },
+    {
+      "nombre": "INMOBILIARIA ML PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/61097-inmobiliaria-ml-propiedades"
+    },
+    {
+      "nombre": "INMOBILIARIA NET",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177130071-inmobiliaria-net"
+    },
+    {
+      "nombre": "INOVA Servicios Profesionales",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173332672-inova-servicios-profesionales"
+    },
+    {
+      "nombre": "Ifer&Olivera",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/6535-iferolivera"
+    },
+    {
+      "nombre": "Immo Globus Uruguay",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176155826-immo-globus-uruguay"
+    },
+    {
+      "nombre": "Imperium",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/267391-imperium"
+    },
+    {
+      "nombre": "Inm. Vázquez y asociados",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177060307-inm-vazquez-y-asociados"
+    },
+    {
+      "nombre": "InmCo",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177322606-inmco"
+    },
+    {
+      "nombre": "InmoPruebas",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173601322-inmopruebas"
+    },
+    {
+      "nombre": "Inmoben",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/5425-inmoben"
+    },
+    {
+      "nombre": "Inmobiliaria AlvaresBuzio",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176915881-inmobiliaria-alvaresbuzio"
+    },
+    {
+      "nombre": "Inmobiliaria Amarras",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173925515-inmobiliaria-amarras"
+    },
+    {
+      "nombre": "Inmobiliaria Atlántida",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/184-inmobiliaria-atlantida"
+    },
+    {
+      "nombre": "Inmobiliaria B&H propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173898037-inmobiliaria-bh-propiedades"
+    },
+    {
+      "nombre": "Inmobiliaria Beira Mar",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173150062-inmobiliaria-beira-mar"
+    },
+    {
+      "nombre": "Inmobiliaria Braggio",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/289422-inmobiliaria-braggio"
+    },
+    {
+      "nombre": "Inmobiliaria Delucca",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245702-inmobiliaria-delucca"
+    },
+    {
+      "nombre": "Inmobiliaria Estudio del Este Mariela",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/336519-inmobiliaria-estudio-del-este-mariela"
+    },
+    {
+      "nombre": "Inmobiliaria Faith",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173325908-inmobiliaria-faith"
+    },
+    {
+      "nombre": "Inmobiliaria Filgueira & Filgueira",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/667263-inmobiliaria-filgueira-filgueira"
+    },
+    {
+      "nombre": "Inmobiliaria Fuentes",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/156051-inmobiliaria-fuentes"
+    },
+    {
+      "nombre": "Inmobiliaria Gamberoni",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/337-inmobiliaria-gamberoni"
+    },
+    {
+      "nombre": "Inmobiliaria Garvas",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/506585-inmobiliaria-garvas"
+    },
+    {
+      "nombre": "Inmobiliaria Gorlero",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/192265-inmobiliaria-gorlero"
+    },
+    {
+      "nombre": "Inmobiliaria Los Horneros",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177142937-inmobiliaria-los-horneros"
+    },
+    {
+      "nombre": "Inmobiliaria Mi Casa Ya",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173279948-inmobiliaria-mi-casa-ya"
+    },
+    {
+      "nombre": "Inmobiliaria Millenium",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173219277-inmobiliaria-millenium"
+    },
+    {
+      "nombre": "Inmobiliaria Más",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/381779-inmobiliaria-mas"
+    },
+    {
+      "nombre": "Inmobiliaria Nestor",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/109289-inmobiliaria-nestor"
+    },
+    {
+      "nombre": "Inmobiliaria Nicolás De Módena",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173012432-inmobiliaria-nicolas-de-modena"
+    },
+    {
+      "nombre": "Inmobiliaria Pactum",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/330043-inmobiliaria-pactum"
+    },
+    {
+      "nombre": "Inmobiliaria Panambí",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173151446-inmobiliaria-panambi"
+    },
+    {
+      "nombre": "Inmobiliaria Park",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175325297-inmobiliaria-park"
+    },
+    {
+      "nombre": "Inmobiliaria Paz",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/669928-inmobiliaria-paz"
+    },
+    {
+      "nombre": "Inmobiliaria Perfiles",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/451923-inmobiliaria-perfiles"
+    },
+    {
+      "nombre": "Inmobiliaria Perillo",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/533797-inmobiliaria-perillo"
+    },
+    {
+      "nombre": "Inmobiliaria RG",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/145847-inmobiliaria-rg"
+    },
+    {
+      "nombre": "Inmobiliaria Ricardo Gorga",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/190460-inmobiliaria-ricardo-gorga"
+    },
+    {
+      "nombre": "Inmobiliaria Robert",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/14488-inmobiliaria-robert"
+    },
+    {
+      "nombre": "Inmobiliaria Rodríguez Yacoel",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173231410-inmobiliaria-rodriguez-yacoel"
+    },
+    {
+      "nombre": "Inmobiliaria Rouco",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174523153-inmobiliaria-rouco"
+    },
+    {
+      "nombre": "Inmobiliaria Scrollini Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176633265-inmobiliaria-scrollini-propiedades"
+    },
+    {
+      "nombre": "Inmobiliaria Seven",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/594022-inmobiliaria-seven"
+    },
+    {
+      "nombre": "Inmobiliaria Siltex S.A.",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173371593-inmobiliaria-siltex-sa"
+    },
+    {
+      "nombre": "Inmobiliaria Soares Netto",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/923589-inmobiliaria-soares-netto"
+    },
+    {
+      "nombre": "Inmobiliaria VINFOR",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/509-inmobiliaria-vinfor"
+    },
+    {
+      "nombre": "Inmobiliaria Yudka",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/63619-inmobiliaria-yudka"
+    },
+    {
+      "nombre": "Inmobiliaria mvd",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173652467-inmobiliaria-mvd"
+    },
+    {
+      "nombre": "Inmobiliaria Éxito",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173547622-inmobiliaria-exito"
+    },
+    {
+      "nombre": "Invicta Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173968521-invicta-inmobiliaria"
+    },
+    {
+      "nombre": "Invierta Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/28863-invierta-inmobiliarios"
+    },
+    {
+      "nombre": "Invila Inversiones Inmobiliarias",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/536-invila-inversiones-inmobiliarias"
+    },
+    {
+      "nombre": "Inés Podestá Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/147015-ines-podesta-propiedades"
+    },
+    {
+      "nombre": "Iocco Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/5315-iocco-inmobiliaria"
+    },
+    {
+      "nombre": "Italia Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173530415-italia-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "JACQUELINE MOREIRA INMOBILIARIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173325790-jacqueline-moreira-inmobiliaria"
+    },
+    {
+      "nombre": "JEC Negocios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177206586-jec-negocios"
+    },
+    {
+      "nombre": "JOSEFINA ARTEAGA NEGOCIOS INMOBILIARIOS",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/131761-josefina-arteaga-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "JS INMOBILIARIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173968158-js-inmobiliaria"
+    },
+    {
+      "nombre": "JSuarez negocios inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173046358-jsuarez-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "JacquesEtcheverry Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173277521-jacquesetcheverry-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Janice C.",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173993779-janice-c"
+    },
+    {
+      "nombre": "Jones Lang Lasalle",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173334686-jones-lang-lasalle"
+    },
+    {
+      "nombre": "Jose Ale Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173140204-jose-ale-propiedades"
+    },
+    {
+      "nombre": "Julieta Domina ReMax",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173795344-julieta-domina-remax"
+    },
+    {
+      "nombre": "KB Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/15377-kb-inmobiliarios"
+    },
+    {
+      "nombre": "KW One",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173197988-kw-one"
+    },
+    {
+      "nombre": "Kardjian Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/453710-kardjian-propiedades"
+    },
+    {
+      "nombre": "Karen Colombo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173903975-karen-colombo-propiedades"
+    },
+    {
+      "nombre": "Karina Bonilla ReMax",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173799913-karina-bonilla-remax"
+    },
+    {
+      "nombre": "Katz Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/14611-katz-propiedades"
+    },
+    {
+      "nombre": "Keymex De Luxe",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175790231-keymex-de-luxe"
+    },
+    {
+      "nombre": "Kineret",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174003203-kineret"
+    },
+    {
+      "nombre": "Kosak Inversiones Inmobiliarias",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/4-kosak-inversiones-inmobiliarias"
+    },
+    {
+      "nombre": "L & J Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/233971-l-j-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "L & M",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/359548-l-m"
+    },
+    {
+      "nombre": "LAMBRECH",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175602650-lambrech"
+    },
+    {
+      "nombre": "LAMORTE SIBLINGS",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/441258-lamorte-siblings"
+    },
+    {
+      "nombre": "LB Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/62104-lb-propiedades"
+    },
+    {
+      "nombre": "LIBRA INMOBILIARIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/599801-libra-inmobiliaria"
+    },
+    {
+      "nombre": "LOCATION Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/360409-location-real-estate"
+    },
+    {
+      "nombre": "LOOP INMOBILIARIA",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173704369-loop-inmobiliaria"
+    },
+    {
+      "nombre": "LOPEZ BESOZZI Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173621583-lopez-besozzi-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "LP NEGOCIOS INMOBILIARIOS",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/73456-lp-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "LUMEN PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177232925-lumen-propiedades"
+    },
+    {
+      "nombre": "LUZ PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/133285-luz-propiedades"
+    },
+    {
+      "nombre": "La Tahona",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173158807-la-tahona"
+    },
+    {
+      "nombre": "La colo test",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175433891-la-colo-test"
+    },
+    {
+      "nombre": "Lacal",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/234-lacal"
+    },
+    {
+      "nombre": "Lampariello",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/31297-lampariello"
+    },
+    {
+      "nombre": "Lannis",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/431671-lannis"
+    },
+    {
+      "nombre": "Latitud Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/21758-latitud-bienes-raices"
+    },
+    {
+      "nombre": "Laura Gomez Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177402669-laura-gomez-inmobiliaria"
+    },
+    {
+      "nombre": "Laura Valassi",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175241991-laura-valassi"
+    },
+    {
+      "nombre": "Lebutt Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/381812-lebutt-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Leclat Emprendimientos",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/35122-leclat-emprendimientos"
+    },
+    {
+      "nombre": "Leon Peyrou Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/219-leon-peyrou-propiedades"
+    },
+    {
+      "nombre": "Leticia Vecino",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/38617-leticia-vecino"
+    },
+    {
+      "nombre": "Liberjo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173859290-liberjo-propiedades"
+    },
+    {
+      "nombre": "Live Uruguay Realty",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/280686-live-uruguay-realty"
+    },
+    {
+      "nombre": "Living",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176726673-living"
+    },
+    {
+      "nombre": "Llacer Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/6416-llacer-propiedades"
+    },
+    {
+      "nombre": "Loft21 Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/477277-loft21-inmobiliaria"
+    },
+    {
+      "nombre": "Lorieto",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173577-lorieto"
+    },
+    {
+      "nombre": "Lozano",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/157844-lozano"
+    },
+    {
+      "nombre": "Luciana Figarola. Gestión Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173834299-luciana-figarola-gestion-inmobiliaria"
+    },
+    {
+      "nombre": "Lumara",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175716718-lumara"
+    },
+    {
+      "nombre": "Lupa Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175463724-lupa-real-estate"
+    },
+    {
+      "nombre": "Luxury Punta",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175955365-luxury-punta"
+    },
+    {
+      "nombre": "López & Cia Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/577-lopez-cia-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "M Zone Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/751382-m-zone-inmobiliarios"
+    },
+    {
+      "nombre": "MAPE",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/296332-mape"
+    },
+    {
+      "nombre": "MARCE GROSSO REAL ESTATE",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176537518-marce-grosso-real-estate"
+    },
+    {
+      "nombre": "MARTINONI.RODRIGUEZ División Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173767735-martinonirodriguez-division-inmobiliaria"
+    },
+    {
+      "nombre": "MDB Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174521676-mdb-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "MEPropiedades mep",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173611814-mepropiedades-mep"
+    },
+    {
+      "nombre": "MET Desarrollos",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177288193-met-desarrollos"
+    },
+    {
+      "nombre": "MFP Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176898683-mfp-propiedades"
+    },
+    {
+      "nombre": "MGR Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173895893-mgr-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "MH Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/682-mh-propiedades"
+    },
+    {
+      "nombre": "MJR & Asociados",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/136393-mjr-asociados"
+    },
+    {
+      "nombre": "MORLAC PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/119182-morlac-propiedades"
+    },
+    {
+      "nombre": "MOS   Mespolet, Olalde & Asociados",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173323253-mos-mespolet-olalde-asociados"
+    },
+    {
+      "nombre": "MP Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/29090-mp-inmobiliaria"
+    },
+    {
+      "nombre": "MPR Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/39864-mpr-propiedades"
+    },
+    {
+      "nombre": "MTZ PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245624-mtz-propiedades"
+    },
+    {
+      "nombre": "MYS PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173180254-mys-propiedades"
+    },
+    {
+      "nombre": "Macari",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/506-macari"
+    },
+    {
+      "nombre": "Machado Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173325609-machado-inmobiliaria"
+    },
+    {
+      "nombre": "Madera Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/295693-madera-real-estate"
+    },
+    {
+      "nombre": "MaderaTech",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177349221-maderatech"
+    },
+    {
+      "nombre": "Magadan Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175194306-magadan-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Magna Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175282413-magna-propiedades"
+    },
+    {
+      "nombre": "Magno & Asoc.",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173859974-magno-asoc"
+    },
+    {
+      "nombre": "Magnus Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175503575-magnus-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Malave Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177041780-malave-inmobiliaria"
+    },
+    {
+      "nombre": "Marcelo Blankleder",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/28-marcelo-blankleder"
+    },
+    {
+      "nombre": "Marco Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177216006-marco-propiedades"
+    },
+    {
+      "nombre": "Marguery Vega Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/330-marguery-vega-bienes-raices"
+    },
+    {
+      "nombre": "Maria Del Carmen Salvia Corredora Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245644-maria-del-carmen-salvia-corredora-inmobiliaria"
+    },
+    {
+      "nombre": "Maria Marquez",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/158427-maria-marquez"
+    },
+    {
+      "nombre": "Marianela Tabárez",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/294397-marianela-tabarez"
+    },
+    {
+      "nombre": "Marin Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/477263-marin-propiedades"
+    },
+    {
+      "nombre": "Maro Haus & Asociados",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176528192-maro-haus-asociados"
+    },
+    {
+      "nombre": "Marta Ojeda",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/277358-marta-ojeda"
+    },
+    {
+      "nombre": "Martin Olivera Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173608434-martin-olivera-propiedades"
+    },
+    {
+      "nombre": "Martínez Blanco & Asoc",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173992624-martinez-blanco-asoc"
+    },
+    {
+      "nombre": "María Noel Varela Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175420601-maria-noel-varela-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Mateo Boix Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177326267-mateo-boix-real-estate"
+    },
+    {
+      "nombre": "Mazzei & Ciappesoni",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/298704-mazzei-ciappesoni"
+    },
+    {
+      "nombre": "Mc Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177325988-mc-inmobiliaria"
+    },
+    {
+      "nombre": "Mediterranée Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245529-mediterranee-inmobiliarios"
+    },
+    {
+      "nombre": "Mendizabal Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245519-mendizabal-propiedades"
+    },
+    {
+      "nombre": "Mercedes Arocena Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/236-mercedes-arocena-bienes-raices"
+    },
+    {
+      "nombre": "Metropolitana Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173711741-metropolitana-propiedades"
+    },
+    {
+      "nombre": "Metros",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/6482-metros"
+    },
+    {
+      "nombre": "Micaela Serrón Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176978960-micaela-serron-propiedades"
+    },
+    {
+      "nombre": "Miró Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/153005-miro-inmobiliaria"
+    },
+    {
+      "nombre": "Modei Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176986474-modei-propiedades"
+    },
+    {
+      "nombre": "Moebius Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/114579-moebius-real-estate"
+    },
+    {
+      "nombre": "MomentumX Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177288329-momentumx-real-estate"
+    },
+    {
+      "nombre": "Mones Roses",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/355081-mones-roses"
+    },
+    {
+      "nombre": "Mons Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176871361-mons-bienes-raices"
+    },
+    {
+      "nombre": "Montani Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/351513-montani-propiedades"
+    },
+    {
+      "nombre": "Montecarlo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/153764-montecarlo-propiedades"
+    },
+    {
+      "nombre": "Monymar",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/216-monymar"
+    },
+    {
+      "nombre": "Mooving Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/29441-mooving-real-estate"
+    },
+    {
+      "nombre": "Morada Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/172992597-morada-propiedades"
+    },
+    {
+      "nombre": "Moreno Estudio Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/382-moreno-estudio-inmobiliario"
+    },
+    {
+      "nombre": "Murar",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/76-murar"
+    },
+    {
+      "nombre": "Muscio",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/7255-muscio"
+    },
+    {
+      "nombre": "My Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176525775-my-estate"
+    },
+    {
+      "nombre": "Mónica Castiglioni Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175181061-monica-castiglioni-bienes-raices"
+    },
+    {
+      "nombre": "NEODOM",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177161050-neodom"
+    },
+    {
+      "nombre": "NEWPORT PROPIEDADES",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/862392-newport-propiedades"
+    },
+    {
+      "nombre": "NF Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176804441-nf-bienes-raices"
+    },
+    {
+      "nombre": "NH Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175439215-nh-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "NOI desarrollos",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174517540-noi-desarrollos"
+    },
+    {
+      "nombre": "Nana Lavagna",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/5226-nana-lavagna"
+    },
+    {
+      "nombre": "Nancy Gutierrez Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/201060-nancy-gutierrez-propiedades"
+    },
+    {
+      "nombre": "Natalia Benincasa ReMax",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175968434-natalia-benincasa-remax"
+    },
+    {
+      "nombre": "Nefertiti Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245385-nefertiti-propiedades"
+    },
+    {
+      "nombre": "Negocios Conectados",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177405528-negocios-conectados"
+    },
+    {
+      "nombre": "Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/171-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Nexo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173093681-nexo-propiedades"
+    },
+    {
+      "nombre": "Nicolas Schirinian",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176934962-nicolas-schirinian"
+    },
+    {
+      "nombre": "Nieto y Páez",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/243-nieto-y-paez"
+    },
+    {
+      "nombre": "Nápole Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/32144-napole-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "O.C Estudio",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175386077-oc-estudio"
+    },
+    {
+      "nombre": "ONEX",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173592118-onex"
+    },
+    {
+      "nombre": "OPCIÓN BUCEO, Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/144999-opcion-buceo-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Ocho Puntos Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173339194-ocho-puntos-real-estate"
+    },
+    {
+      "nombre": "Oficina Sosa",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/270-oficina-sosa"
+    },
+    {
+      "nombre": "Oficinas London",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/357-oficinas-london"
+    },
+    {
+      "nombre": "Ojeda y Soto Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173599386-ojeda-y-soto-propiedades"
+    },
+    {
+      "nombre": "Omar Iza Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245492-omar-iza-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Once Once Bienes Raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173497005-once-once-bienes-raices"
+    },
+    {
+      "nombre": "Organización Acassuso",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/310631-organizacion-acassuso"
+    },
+    {
+      "nombre": "Oribe Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/443976-oribe-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Orozco Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/27443-orozco-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Ortiz y Asociados",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/737102-ortiz-y-asociados"
+    },
+    {
+      "nombre": "marketdeleste",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/256162-marketdeleste"
+    },
+    {
+      "nombre": "mera bienes raíces",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177235122-mera-bienes-raices"
+    },
+    {
+      "nombre": "Pallares Bruzzone",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/32-pallares-bruzzone"
+    },
+    {
+      "nombre": "Parador Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176059546-parador-propiedades"
+    },
+    {
+      "nombre": "Parolin Asociados Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/599524-parolin-asociados-propiedades"
+    },
+    {
+      "nombre": "Patrium Asesores Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177055585-patrium-asesores-inmobiliarios"
+    },
+    {
+      "nombre": "Pintos Giglia Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176923365-pintos-giglia-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Piso360",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173020703-piso360"
+    },
+    {
+      "nombre": "Pmc",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/59153-pmc"
+    },
+    {
+      "nombre": "Pointer Mejores Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/595297-pointer-mejores-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Prop",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/117272-prop"
+    },
+    {
+      "nombre": "Padin Padin",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/536171-padin-padin"
+    },
+    {
+      "nombre": "Pagues Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175272210-pagues-inmobiliaria"
+    },
+    {
+      "nombre": "Pallares Asociados",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/133092-pallares-asociados"
+    },
+    {
+      "nombre": "Pallgio Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176939883-pallgio-inmobiliaria"
+    },
+    {
+      "nombre": "Parietti Negocios Inmobiliarios Srl",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/487207-parietti-negocios-inmobiliarios-srl"
+    },
+    {
+      "nombre": "Parodi",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/16-parodi"
+    },
+    {
+      "nombre": "Passadore Otero Asesores En Negocios Inmobilarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/363625-passadore-otero-asesores-en-negocios-inmobilarios"
+    },
+    {
+      "nombre": "Patricia Campiglia Inmuebles",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/358-patricia-campiglia-inmuebles"
+    },
+    {
+      "nombre": "Patricia Datz Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173395600-patricia-datz-propiedades"
+    },
+    {
+      "nombre": "Patricia Etchart",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/11367-patricia-etchart"
+    },
+    {
+      "nombre": "Patricia Quartino Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/266-patricia-quartino-inmobiliaria"
+    },
+    {
+      "nombre": "Paula Cruz",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/577866-paula-cruz"
+    },
+    {
+      "nombre": "Paullier Carrasco Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173168575-paullier-carrasco-bienes-raices"
+    },
+    {
+      "nombre": "Paulo Alvez",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/214-paulo-alvez"
+    },
+    {
+      "nombre": "Paulo Del Rio Servicios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176799359-paulo-del-rio-servicios-inmobiliarios"
+    },
+    {
+      "nombre": "Pellejero Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/921009-pellejero-bienes-raices"
+    },
+    {
+      "nombre": "Pereira Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/278446-pereira-inmobiliaria"
+    },
+    {
+      "nombre": "Pereiras",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/448853-pereiras"
+    },
+    {
+      "nombre": "Pietrafesa Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/91-pietrafesa-propiedades"
+    },
+    {
+      "nombre": "Plan A Asesoramiento Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173529310-plan-a-asesoramiento-inmobiliario"
+    },
+    {
+      "nombre": "Planeta",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/72165-planeta"
+    },
+    {
+      "nombre": "Platinum",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175232262-platinum"
+    },
+    {
+      "nombre": "Polo Solucionesinmobiliarias",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175991612-polo-solucionesinmobiliarias"
+    },
+    {
+      "nombre": "Ponce De Leon Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177210426-ponce-de-leon-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Portal",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/948920-portal"
+    },
+    {
+      "nombre": "Portones",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/42536-portones"
+    },
+    {
+      "nombre": "Positano",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/139247-positano"
+    },
+    {
+      "nombre": "Principal Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/174000089-principal-real-estate"
+    },
+    {
+      "nombre": "Producto Inmobiliario Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176762255-producto-inmobiliario-propiedades"
+    },
+    {
+      "nombre": "Proin Sa",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/53226-proin-sa"
+    },
+    {
+      "nombre": "Properfy",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/269432-properfy"
+    },
+    {
+      "nombre": "Propicks Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173860488-propicks-inmobiliaria"
+    },
+    {
+      "nombre": "Propiedades Al Mar",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176944866-propiedades-al-mar"
+    },
+    {
+      "nombre": "Propiedades Montevideo",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/258732-propiedades-montevideo"
+    },
+    {
+      "nombre": "Propunta Estudio Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/37506-propunta-estudio-inmobiliario"
+    },
+    {
+      "nombre": "Prospero Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/671460-prospero-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Proyecto Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/283-proyecto-inmobiliario"
+    },
+    {
+      "nombre": "Pucurull",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/895572-pucurull"
+    },
+    {
+      "nombre": "Punta Ballena Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/148805-punta-ballena-inmobiliaria"
+    },
+    {
+      "nombre": "Punta Del Este Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177322186-punta-del-este-propiedades"
+    },
+    {
+      "nombre": "Punta Houses",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177331752-punta-houses"
+    },
+    {
+      "nombre": "Punta Selection",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177147611-punta-selection"
+    },
+    {
+      "nombre": "Puntago",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175322336-puntago"
+    },
+    {
+      "nombre": "Puntamar",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/73429-puntamar"
+    },
+    {
+      "nombre": "Punto Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/132822-punto-inmobiliario"
+    },
+    {
+      "nombre": "Puppo Gross",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/293232-puppo-gross"
+    },
+    {
+      "nombre": "Perez Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177188448-perez-bienes-raices"
+    },
+    {
+      "nombre": "Perez Robaudo Inmobiliaria Y Desarrolladora",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/121431-perez-robaudo-inmobiliaria-y-desarrolladora"
+    },
+    {
+      "nombre": "Quara",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/145444-quara"
+    },
+    {
+      "nombre": "Rdc Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173325517-rdc-inmobiliaria"
+    },
+    {
+      "nombre": "Remax",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/13651-remax"
+    },
+    {
+      "nombre": "Realtors House",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176807675-realtors-house"
+    },
+    {
+      "nombre": "Rm Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177300764-rm-propiedades"
+    },
+    {
+      "nombre": "Rr Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/116881-rr-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Racine",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/286-racine"
+    },
+    {
+      "nombre": "Ramiro Mas Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/428078-ramiro-mas-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Raymond",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/772-raymond"
+    },
+    {
+      "nombre": "Raza Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173211847-raza-propiedades"
+    },
+    {
+      "nombre": "Re Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176059848-re-propiedades"
+    },
+    {
+      "nombre": "Real Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245601-real-inmobiliaria"
+    },
+    {
+      "nombre": "Real Soluciones Inmobiliarias",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/345755-real-soluciones-inmobiliarias"
+    },
+    {
+      "nombre": "Renom Servicios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/634213-renom-servicios-inmobiliarios"
+    },
+    {
+      "nombre": "Renova Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/818959-renova-propiedades"
+    },
+    {
+      "nombre": "Resalta Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173508744-resalta-real-estate"
+    },
+    {
+      "nombre": "Ressano Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176953578-ressano-inmobiliaria"
+    },
+    {
+      "nombre": "Retablo Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173211758-retablo-propiedades"
+    },
+    {
+      "nombre": "Ricardo Frechou Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/5-ricardo-frechou-propiedades"
+    },
+    {
+      "nombre": "Ridella Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173628908-ridella-propiedades"
+    },
+    {
+      "nombre": "Rios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/145393-rios"
+    },
+    {
+      "nombre": "Rocio Seco Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175619516-rocio-seco-propiedades"
+    },
+    {
+      "nombre": "Rodmos Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176676515-rodmos-bienes-raices"
+    },
+    {
+      "nombre": "Rodriguez Viera",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/267360-rodriguez-viera"
+    },
+    {
+      "nombre": "Rodriguez Baez",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/270475-rodriguez-baez"
+    },
+    {
+      "nombre": "Roldan Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173340574-roldan-bienes-raices"
+    },
+    {
+      "nombre": "Romero Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/43-romero-propiedades"
+    },
+    {
+      "nombre": "Romina Silveira Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/132785-romina-silveira-propiedades"
+    },
+    {
+      "nombre": "Rossana Bonora",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/221-rossana-bonora"
+    },
+    {
+      "nombre": "Rubiko Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175789863-rubiko-propiedades"
+    },
+    {
+      "nombre": "S Y T Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177088802-s-y-t-propiedades"
+    },
+    {
+      "nombre": "Sg Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173941324-sg-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Salterain 929",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173246679-salterain-929"
+    },
+    {
+      "nombre": "Sanguinetti Negocios Inmobilarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177403851-sanguinetti-negocios-inmobilarios"
+    },
+    {
+      "nombre": "Santiago Sendon Propiedades Srl",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/580003-santiago-sendon-propiedades-srl"
+    },
+    {
+      "nombre": "Sava Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173541372-sava-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Sdc Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177444544-sdc-propiedades"
+    },
+    {
+      "nombre": "Si Servicios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/16470-si-servicios-inmobiliarios"
+    },
+    {
+      "nombre": "Ss Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173993244-ss-propiedades"
+    },
+    {
+      "nombre": "Ssza",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173978967-ssza"
+    },
+    {
+      "nombre": "Suelo Azul",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/51519-suelo-azul"
+    },
+    {
+      "nombre": "Sabas Pereira",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176434890-sabas-pereira"
+    },
+    {
+      "nombre": "Sanchez Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/160888-sanchez-bienes-raices"
+    },
+    {
+      "nombre": "Sander Asociados Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176182566-sander-asociados-real-estate"
+    },
+    {
+      "nombre": "Sapriza Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177310128-sapriza-real-estate"
+    },
+    {
+      "nombre": "Sarah Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/641289-sarah-propiedades"
+    },
+    {
+      "nombre": "Saroka Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173367606-saroka-propiedades"
+    },
+    {
+      "nombre": "Schinca Gestion Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/272490-schinca-gestion-inmobiliaria"
+    },
+    {
+      "nombre": "Sea Side",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/527381-sea-side"
+    },
+    {
+      "nombre": "Select Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173881879-select-propiedades"
+    },
+    {
+      "nombre": "Sena Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/204201-sena-inmobiliaria"
+    },
+    {
+      "nombre": "Seoane",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/42911-seoane"
+    },
+    {
+      "nombre": "Sergio",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/370503-sergio"
+    },
+    {
+      "nombre": "Silvana Crosato Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/123-silvana-crosato-propiedades"
+    },
+    {
+      "nombre": "Silvia Duran",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177280234-silvia-duran"
+    },
+    {
+      "nombre": "Siri Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173104337-siri-propiedades"
+    },
+    {
+      "nombre": "Smeding Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173982291-smeding-bienes-raices"
+    },
+    {
+      "nombre": "Sofia Vidiella",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/656384-sofia-vidiella"
+    },
+    {
+      "nombre": "Soles Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173847141-soles-propiedades"
+    },
+    {
+      "nombre": "Sou Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175149563-sou-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Spot Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/413070-spot-real-estate"
+    },
+    {
+      "nombre": "Starhaus Negocios Inmnobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173401412-starhaus-negocios-inmnobiliarios"
+    },
+    {
+      "nombre": "Stern Servicios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/201780-stern-servicios-inmobiliarios"
+    },
+    {
+      "nombre": "Sturmont",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/5000-sturmont"
+    },
+    {
+      "nombre": "Suarez Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/111407-suarez-propiedades"
+    },
+    {
+      "nombre": "Sudeste Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177363020-sudeste-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Suevia Inmobiliariaadministraciones",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/241439-suevia-inmobiliariaadministraciones"
+    },
+    {
+      "nombre": "Suma Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173323282-suma-propiedades"
+    },
+    {
+      "nombre": "Sur Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177301603-sur-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Sures Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/12-sures-real-estate"
+    },
+    {
+      "nombre": "Sipunta Servicios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/203121-sipunta-servicios-inmobiliarios"
+    },
+    {
+      "nombre": "Tierrasproyectos",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176814510-tierrasproyectos"
+    },
+    {
+      "nombre": "Tlvu Homes",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176931783-tlvu-homes"
+    },
+    {
+      "nombre": "Trust Solutions Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/974465-trust-solutions-bienes-raices"
+    },
+    {
+      "nombre": "Turquesa Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/142769-turquesa-propiedades"
+    },
+    {
+      "nombre": "Taborda Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/30-taborda-inmobiliaria"
+    },
+    {
+      "nombre": "Teca Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/313953-teca-propiedades"
+    },
+    {
+      "nombre": "Tempo Guayabos",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173176253-tempo-guayabos"
+    },
+    {
+      "nombre": "Terra Vista",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173455588-terra-vista"
+    },
+    {
+      "nombre": "Terramar Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/107-terramar-real-estate"
+    },
+    {
+      "nombre": "Tervia Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177304268-tervia-propiedades"
+    },
+    {
+      "nombre": "Tesouro",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/323-tesouro"
+    },
+    {
+      "nombre": "Test",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175004227-test"
+    },
+    {
+      "nombre": "Tierrix Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176904374-tierrix-real-estate"
+    },
+    {
+      "nombre": "Todo Punta Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/202911-todo-punta-inmobiliaria"
+    },
+    {
+      "nombre": "Toribio Achaval Uruguay",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/53810-toribio-achaval-uruguay"
+    },
+    {
+      "nombre": "Transaction Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173842840-transaction-real-estate"
+    },
+    {
+      "nombre": "Treehouse Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/735153-treehouse-bienes-raices"
+    },
+    {
+      "nombre": "Tresc Negocios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176489741-tresc-negocios"
+    },
+    {
+      "nombre": "Trieme Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175178422-trieme-inmobiliaria"
+    },
+    {
+      "nombre": "Tu Dupla Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173536828-tu-dupla-inmobiliaria"
+    },
+    {
+      "nombre": "Turcatti Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176337503-turcatti-propiedades"
+    },
+    {
+      "nombre": "Turiel",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/507-turiel"
+    },
+    {
+      "nombre": "Planorbe",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/579940-planorbe"
+    },
+    {
+      "nombre": "Unica Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176772821-unica-real-estate"
+    },
+    {
+      "nombre": "Urdapilleta Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176120094-urdapilleta-propiedades"
+    },
+    {
+      "nombre": "Urrestarazu Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/150-urrestarazu-bienes-raices"
+    },
+    {
+      "nombre": "Uruguay Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176978320-uruguay-real-estate"
+    },
+    {
+      "nombre": "Uruhaus",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173608396-uruhaus"
+    },
+    {
+      "nombre": "Us Servicio Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176334313-us-servicio-inmobiliario"
+    },
+    {
+      "nombre": "Urban Heritage",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/186-urban-heritage"
+    },
+    {
+      "nombre": "Urbana Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/305-urbana-propiedades"
+    },
+    {
+      "nombre": "Urbix Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177325290-urbix-propiedades"
+    },
+    {
+      "nombre": "Uruguargen",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/287-uruguargen"
+    },
+    {
+      "nombre": "Uruguay Link Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/130151-uruguay-link-real-estate"
+    },
+    {
+      "nombre": "Uruguay Smart Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173996539-uruguay-smart-estate"
+    },
+    {
+      "nombre": "Uruguayinmuebles",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/209159-uruguayinmuebles"
+    },
+    {
+      "nombre": "Vb Prop Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173592243-vb-prop-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Vc Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173855835-vc-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Vr Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/180080-vr-propiedades"
+    },
+    {
+      "nombre": "Val Mendez Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177384894-val-mendez-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Valdes Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176651596-valdes-propiedades"
+    },
+    {
+      "nombre": "Valentina Rossi Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177260045-valentina-rossi-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Varela",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/16576-varela"
+    },
+    {
+      "nombre": "Vargas",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/289087-vargas"
+    },
+    {
+      "nombre": "Vasca Broker",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173773628-vasca-broker"
+    },
+    {
+      "nombre": "Vectora Inmobiliarias",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173567266-vectora-inmobiliarias"
+    },
+    {
+      "nombre": "Veiren Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173960102-veiren-inmobiliaria"
+    },
+    {
+      "nombre": "Ventto Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177127890-ventto-real-estate"
+    },
+    {
+      "nombre": "Ventura",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/5329-ventura"
+    },
+    {
+      "nombre": "Verdera Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/263-verdera-propiedades"
+    },
+    {
+      "nombre": "Vero Studio",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176534791-vero-studio"
+    },
+    {
+      "nombre": "Veronica Otero Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175786871-veronica-otero-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Veronica Vieyto Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173951388-veronica-vieyto-bienes-raices"
+    },
+    {
+      "nombre": "Vicky Lopez Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177441811-vicky-lopez-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Victoria Fones Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173355789-victoria-fones-real-estate"
+    },
+    {
+      "nombre": "Victoria Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/15154-victoria-propiedades"
+    },
+    {
+      "nombre": "Vigga Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177270456-vigga-propiedades"
+    },
+    {
+      "nombre": "Vignoli Servicios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/244-vignoli-servicios-inmobiliarios"
+    },
+    {
+      "nombre": "Villalba Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173255338-villalba-propiedades"
+    },
+    {
+      "nombre": "Vip Estudio Inmobiliario",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173970820-vip-estudio-inmobiliario"
+    },
+    {
+      "nombre": "Vip Punta Pro",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173104404-vip-punta-pro"
+    },
+    {
+      "nombre": "Virginia Polleri",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/491564-virginia-polleri"
+    },
+    {
+      "nombre": "Virginia Rubio Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/283481-virginia-rubio-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Visionrealestate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/176453386-visionrealestate"
+    },
+    {
+      "nombre": "Vision House Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/798666-vision-house-propiedades"
+    },
+    {
+      "nombre": "Vista Inmobiliaria",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/202914-vista-inmobiliaria"
+    },
+    {
+      "nombre": "Viturro",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/177136-viturro"
+    },
+    {
+      "nombre": "Vizcaya Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/133834-vizcaya-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Voila",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/183-voila"
+    },
+    {
+      "nombre": "Vonhaus Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173245643-vonhaus-real-estate"
+    },
+    {
+      "nombre": "Wave Real Estate",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173612388-wave-real-estate"
+    },
+    {
+      "nombre": "Welcome Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/331-welcome-inmobiliarios"
+    },
+    {
+      "nombre": "Welker Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/16986-welker-propiedades"
+    },
+    {
+      "nombre": "Wild Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175386453-wild-bienes-raices"
+    },
+    {
+      "nombre": "Win Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/175347805-win-bienes-raices"
+    },
+    {
+      "nombre": "Wynter Inmobiliaria Mvd",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/638-wynter-inmobiliaria-mvd"
+    },
+    {
+      "nombre": "Yasmine Coccaro",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/95-yasmine-coccaro"
+    },
+    {
+      "nombre": "Yr Global Pro",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/376-yr-global-pro"
+    },
+    {
+      "nombre": "Yaencontreuy",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173907516-yaencontreuy"
+    },
+    {
+      "nombre": "Yanet Alario Negocios Inmobiliarios",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173047346-yanet-alario-negocios-inmobiliarios"
+    },
+    {
+      "nombre": "Zen Bienes Raices",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173202355-zen-bienes-raices"
+    },
+    {
+      "nombre": "Zona Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/308245-zona-propiedades"
+    },
+    {
+      "nombre": "Zambrano Propiedades",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/59-zambrano-propiedades"
+    },
+    {
+      "nombre": "Zanoni",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/180552-zanoni"
+    },
+    {
+      "nombre": "Zona Brokers",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/173600832-zona-brokers"
+    },
+    {
+      "nombre": "Zorrilla Palumbo",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/220-zorrilla-palumbo"
+    },
+    {
+      "nombre": "Wwwviveuy",
+      "url": "https://www.infocasas.com.uy/inmobiliarias/perfil/451437-wwwviveuy"
+    }
+  ]
+}
