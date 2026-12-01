@@ -5,7 +5,7 @@ import { Card, Btn, Badge, Field, Grid2, Modal, ModalHeader, ModalBody, ModalFoo
 import { getAll } from "../firebase";
 import { COMPETIDORES, CATEGORIAS, nuevoRegistro, guardarCompetencia, eliminarCompetencia, extraerConIA } from "../competencias";
 import { PORTALES, INVESTIGACIONES, FILTROS_AMPLIACION, investigar, compararConClientes, guardarInforme, listarInformes, eliminarInforme, fusionarListas } from "../inteligencia";
-import { portalesUniverso, cruzarConClientes, resumenUniverso } from "../universo-competencia";
+import { portalesUniverso, cruzarConClientes, resumenUniverso, ESTADOS_UNIVERSO } from "../universo-competencia";
 import { exportarPDF } from "../exportar-informe";
 import { iaConfigurada } from "../ia";
 
@@ -38,7 +38,7 @@ function MarkdownSimple({ texto }) {
   return <>{out}</>;
 }
 
-export default function Competencias({ currentUser, prospectos, cargarInmobiliarias }) {
+export default function Competencias({ currentUser, prospectos, cargarInmobiliarias, sales }) {
   const [tab, setTab] = useState("universo");
   const [iaOk, setIaOk] = useState(false);
   useEffect(() => { iaConfigurada().then(setIaOk); }, []);
@@ -73,7 +73,7 @@ export default function Competencias({ currentUser, prospectos, cargarInmobiliar
         </div>
       )}
 
-      {tab === "universo" && <Universo prospectos={prospectos || []} />}
+      {tab === "universo" && <Universo prospectos={prospectos || []} sales={sales || []} />}
       {tab === "investigar" && <Investigar currentUser={currentUser} prospectos={prospectos || []} iaOk={iaOk} />}
       {tab === "informes" && <Informes currentUser={currentUser} prospectos={prospectos || []} />}
       {tab === "registros" && <Registros currentUser={currentUser} />}
@@ -82,32 +82,32 @@ export default function Competencias({ currentUser, prospectos, cargarInmobiliar
 }
 
 // ─── UNIVERSO DE PORTALES (datos precargados) ────────────────────────
-function Universo({ prospectos }) {
+function Universo({ prospectos, sales }) {
   const [portalId, setPortalId] = useState("infocasas");
-  const [filtro, setFiltro] = useState("todos"); // todos | leads | clientes
+  const [filtro, setFiltro] = useState("todos");
   const [busqueda, setBusqueda] = useState("");
-  const resumen = resumenUniverso(prospectos);
+  const resumen = resumenUniverso(prospectos, sales);
   const portales = portalesUniverso();
   const portal = portales.find(p => p.id === portalId) || portales[0];
-  const cruce = cruzarConClientes(portal, prospectos);
+  const cruce = cruzarConClientes(portal, prospectos, sales);
   const filtrada = cruce.filter(c => {
-    if (filtro === "leads" && c.cliente) return false;
-    if (filtro === "clientes" && !c.cliente) return false;
+    if (filtro !== "todos" && c.estado !== filtro) return false;
     if (busqueda && !c.nombre.toLowerCase().includes(busqueda.toLowerCase())) return false;
     return true;
   });
 
+  const cuentaPorEstado = e => cruce.filter(c => c.estado === e).length;
+  const ordenEstados = ["cliente", "ex_cliente", "prospecto", "no_interesada", "lead_externo"];
+
   const exportarUniverso = () => {
-    // Genera un HTML con todas las inmobiliarias del portal, cruzadas
-    const leads = cruce.filter(c => !c.cliente);
-    const clientes = cruce.filter(c => c.cliente);
+    const leads = cruce.filter(c => c.estado === "lead_externo");
     const data = {
       titulo: `Universo de ${portal.nombre} — ${cruce.length} inmobiliarias`,
       inmobiliariasUnicas: cruce.map(c => c.nombre),
-      comparadas: cruce.map(c => ({ nombre: c.nombre, cliente: c.cliente, matchCon: c.matchCon })),
+      comparadas: cruce.map(c => ({ nombre: c.nombre, cliente: c.estado === "cliente", matchCon: c.matchCon })),
       ultimoTexto: `**${cruce.length}** inmobiliarias detectadas en ${portal.nombre}.
-- **Potenciales leads**: ${leads.length} (no están en nuestra base).
-- **Ya clientes/prospectos**: ${clientes.length}.
+
+${ordenEstados.map(e => `- **${ESTADOS_UNIVERSO[e].label}**: ${cuentaPorEstado(e)}`).join("\n")}
 
 Fuente: ${portal.url}
 Extraído el ${new Date(portal.fecha_extraccion).toLocaleDateString("es-UY", { day: "numeric", month: "long", year: "numeric" })}.`,
@@ -119,8 +119,8 @@ Extraído el ${new Date(portal.fecha_extraccion).toLocaleDateString("es-UY", { d
 
   return (
     <div>
-      {/* Resumen por portal */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(220px,100%),1fr))", gap: 10, marginBottom: 18 }}>
+      {/* Cards por portal */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(240px,100%),1fr))", gap: 10, marginBottom: 18 }}>
         {resumen.map(r => (
           <button key={r.id} onClick={() => setPortalId(r.id)}
             style={{
@@ -131,27 +131,42 @@ Extraído el ${new Date(portal.fecha_extraccion).toLocaleDateString("es-UY", { d
             }}>
             <div style={{ fontSize: 10, fontWeight: 700, color: r.color, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 }}>{r.nombre}</div>
             <div style={{ fontSize: 24, fontWeight: 800, color: C.black }}>{r.total}</div>
-            <div style={{ fontSize: 11, color: C.gray500 }}>inmobiliarias</div>
-            <div style={{ marginTop: 6, fontSize: 11 }}>
-              <span style={{ color: C.red, fontWeight: 700 }}>{r.leads} leads</span>
-              <span style={{ color: C.gray400 }}> · {r.clientes} clientes</span>
+            <div style={{ fontSize: 11, color: C.gray500, marginBottom: 6 }}>inmobiliarias detectadas</div>
+            <div style={{ fontSize: 11, lineHeight: 1.5 }}>
+              <div><span style={{ color: ESTADOS_UNIVERSO.lead_externo.color, fontWeight: 700 }}>{r.leads}</span> <span style={{ color: C.gray500 }}>leads a prospectar</span></div>
+              <div><span style={{ color: ESTADOS_UNIVERSO.cliente.color, fontWeight: 700 }}>{r.clientes}</span> <span style={{ color: C.gray500 }}>clientes activos</span> · <span style={{ color: ESTADOS_UNIVERSO.prospecto.color, fontWeight: 700 }}>{r.prospectos}</span> <span style={{ color: C.gray500 }}>prospectos</span></div>
+              {r.ex_clientes > 0 && <div><span style={{ color: ESTADOS_UNIVERSO.ex_cliente.color, fontWeight: 700 }}>{r.ex_clientes}</span> <span style={{ color: C.gray500 }}>ex clientes</span></div>}
             </div>
           </button>
         ))}
       </div>
 
-      {/* Explicación */}
-      <div style={{ padding: "10px 14px", background: "#F0F9FF", border: "1px solid #60A5FA", borderRadius: 8, fontSize: 12, color: "#0369A1", marginBottom: 14 }}>
-        Base extraída directamente del directorio público de <strong>{portal.nombre}</strong> el {new Date(portal.fecha_extraccion).toLocaleDateString("es-UY", { day: "numeric", month: "long" })}. Se compara automáticamente contra tus inmobiliarias.
+      {/* Nota sobre clasificación */}
+      <div style={{ padding: "10px 14px", background: "#F0F9FF", border: "1px solid #60A5FA", borderRadius: 8, fontSize: 11, color: "#0369A1", marginBottom: 14, lineHeight: 1.5 }}>
+        Base del directorio público de <strong>{portal.nombre}</strong> extraída el {new Date(portal.fecha_extraccion).toLocaleDateString("es-UY", { day: "numeric", month: "long" })}. Cruzada contra tus prospectos y ventas: <strong>Cliente</strong> = venta vigente; <strong>Ex cliente</strong> = venta vencida; <strong>Prospecto</strong> = está en tu base pero sin venta; <strong>Lead</strong> = no está en tu base.
       </div>
 
       {/* Toolbar */}
-      <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap", alignItems: "center" }}>
-        <input placeholder="Buscar por nombre…" value={busqueda} onChange={e => setBusqueda(e.target.value)}
-          style={{ ...inp, width: 220 }} />
+      <div style={{ display: "flex", gap: 6, marginBottom: 12, flexWrap: "wrap", alignItems: "center" }}>
+        <input placeholder="Buscar por nombre…" value={busqueda} onChange={e => setBusqueda(e.target.value)} style={{ ...inp, width: 220 }} />
         <Btn size="sm" variant={filtro === "todos" ? "primary" : "outline"} onClick={() => setFiltro("todos")}>Todos ({cruce.length})</Btn>
-        <Btn size="sm" variant={filtro === "leads" ? "primary" : "outline"} onClick={() => setFiltro("leads")}>Leads ({cruce.filter(c => !c.cliente).length})</Btn>
-        <Btn size="sm" variant={filtro === "clientes" ? "primary" : "outline"} onClick={() => setFiltro("clientes")}>Clientes ({cruce.filter(c => c.cliente).length})</Btn>
+        {ordenEstados.map(e => {
+          const n = cuentaPorEstado(e);
+          if (!n) return null;
+          const cfg = ESTADOS_UNIVERSO[e];
+          return (
+            <button key={e} onClick={() => setFiltro(e)}
+              style={{
+                padding: "5px 12px", borderRadius: 16, fontSize: 11, fontWeight: 600,
+                background: filtro === e ? cfg.color : cfg.bg,
+                color: filtro === e ? "white" : cfg.color,
+                border: `1px solid ${cfg.color}`,
+                cursor: "pointer", fontFamily: "inherit",
+              }}>
+              {cfg.chip} ({n})
+            </button>
+          );
+        })}
         <div style={{ flex: 1 }} />
         <Btn size="sm" onClick={exportarUniverso}>📄 PDF</Btn>
       </div>
@@ -161,15 +176,19 @@ Extraído el ${new Date(portal.fecha_extraccion).toLocaleDateString("es-UY", { d
         <div style={{ maxHeight: 520, overflowY: "auto" }}>
           {filtrada.length === 0
             ? <div style={{ padding: 24, textAlign: "center", color: C.gray500 }}>Sin resultados</div>
-            : filtrada.map((c, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderBottom: i < filtrada.length - 1 ? `1px solid ${C.gray100}` : "none", background: c.cliente ? "#F0FDF4" : "white" }}>
-                <span style={{ flex: 1, fontSize: 13, color: C.black, fontWeight: c.cliente ? 400 : 600 }}>{c.nombre}</span>
-                {c.cliente
-                  ? <span style={{ fontSize: 11, color: "#10B981", fontWeight: 600 }}>✓ Ya cliente</span>
-                  : <span style={{ fontSize: 11, color: C.red, fontWeight: 700, padding: "2px 10px", borderRadius: 10, background: "#FEE5E8" }}>LEAD</span>}
-                {c.url && <a href={c.url} target="_blank" rel="noreferrer" style={{ color: C.gray400, textDecoration: "none", fontSize: 12 }}>↗</a>}
-              </div>
-            ))}
+            : filtrada.map((c, i) => {
+              const cfg = ESTADOS_UNIVERSO[c.estado];
+              return (
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderBottom: i < filtrada.length - 1 ? `1px solid ${C.gray100}` : "none", background: cfg.bg }}>
+                  <span style={{ flex: 1, fontSize: 13, color: C.black, fontWeight: c.estado === "lead_externo" ? 600 : 500 }}>{c.nombre}</span>
+                  {c.ventasCount > 0 && <span style={{ fontSize: 10, color: C.gray500 }}>{c.ventasCount} venta{c.ventasCount !== 1 ? "s" : ""}</span>}
+                  <span style={{ fontSize: 10, color: cfg.color, fontWeight: 700, padding: "2px 10px", borderRadius: 10, background: "white", border: `1px solid ${cfg.color}` }}>
+                    {cfg.chip}
+                  </span>
+                  {c.url && <a href={c.url} target="_blank" rel="noreferrer" style={{ color: C.gray400, textDecoration: "none", fontSize: 12 }}>↗</a>}
+                </div>
+              );
+            })}
         </div>
       </div>
       {cruce.length > 0 && (
