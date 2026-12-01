@@ -5,9 +5,37 @@ import { Card, Btn, Badge, Field, Grid2, Modal, ModalHeader, ModalBody, ModalFoo
 import { getAll } from "../firebase";
 import { COMPETIDORES, CATEGORIAS, nuevoRegistro, guardarCompetencia, eliminarCompetencia, extraerConIA } from "../competencias";
 import { PORTALES, INVESTIGACIONES, FILTROS_AMPLIACION, investigar, compararConClientes, guardarInforme, listarInformes, eliminarInforme, fusionarListas } from "../inteligencia";
+import { exportarPDF } from "../exportar-informe";
 import { iaConfigurada } from "../ia";
 
 const nombre = id => USERS.find(u => u.id === id)?.name || id;
+
+// Render de Markdown simple (##, ###, -, *, 1.) para el detalle del informe.
+function MarkdownSimple({ texto }) {
+  const lineas = (texto || "").split("\n");
+  const out = [];
+  let lista = [], tipoLista = null;
+  const flush = () => {
+    if (!lista.length) return;
+    const Tag = tipoLista === "ol" ? "ol" : "ul";
+    out.push(<Tag key={"l" + out.length} style={{ margin: "4px 0 10px", paddingLeft: 22 }}>
+      {lista.map((l, i) => <li key={i} style={{ marginBottom: 3 }} dangerouslySetInnerHTML={{ __html: l.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") }} />)}
+    </Tag>);
+    lista = []; tipoLista = null;
+  };
+  for (let i = 0; i < lineas.length; i++) {
+    const l = lineas[i];
+    if (/^\s*### /.test(l))      { flush(); out.push(<div key={i} style={{ fontSize: 12, fontWeight: 700, color: C.red, textTransform: "uppercase", letterSpacing: 0.5, marginTop: 12, marginBottom: 4 }}>{l.replace(/^\s*### /, "")}</div>); }
+    else if (/^\s*## /.test(l))  { flush(); out.push(<div key={i} style={{ fontSize: 14, fontWeight: 700, color: C.black, marginTop: 14, marginBottom: 6, borderBottom: `1px solid ${C.gray200}`, paddingBottom: 4 }}>{l.replace(/^\s*## /, "")}</div>); }
+    else if (/^\s*# /.test(l))   { flush(); out.push(<div key={i} style={{ fontSize: 15, fontWeight: 800, color: C.black, marginTop: 14, marginBottom: 6 }}>{l.replace(/^\s*# /, "")}</div>); }
+    else if (/^\s*\d+[.)] /.test(l)) { if (tipoLista && tipoLista !== "ol") flush(); tipoLista = "ol"; lista.push(l.replace(/^\s*\d+[.)] /, "")); }
+    else if (/^\s*[-*] /.test(l))    { if (tipoLista && tipoLista !== "ul") flush(); tipoLista = "ul"; lista.push(l.replace(/^\s*[-*] /, "")); }
+    else if (l.trim())           { flush(); out.push(<p key={i} style={{ margin: "4px 0 8px" }} dangerouslySetInnerHTML={{ __html: l.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") }} />); }
+    else                         { flush(); }
+  }
+  flush();
+  return <>{out}</>;
+}
 
 export default function Competencias({ currentUser, prospectos, cargarInmobiliarias }) {
   const [tab, setTab] = useState("investigar");
@@ -196,9 +224,12 @@ function ResultadoAcumulado({ sesion, comparadas, guardar, guardado }) {
             {totalPasadas} pasada{totalPasadas !== 1 ? "s" : ""} · <strong>{sesion.inmobiliariasUnicas.length}</strong> inmobiliarias únicas acumuladas
           </div>
         </div>
-        {guardar && (guardado
-          ? <Badge color="green">Guardado ✓</Badge>
-          : <Btn size="sm" onClick={guardar}>💾 Guardar informe</Btn>)}
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <Btn size="sm" onClick={() => exportarPDF({ titulo: sesion.titulo, inmobiliariasUnicas: sesion.inmobiliariasUnicas, ultimoTexto: sesion.ultimoTexto, fuentes: sesion.fuentes, pasadas: sesion.pasadas, comparadas })}>📄 PDF</Btn>
+          {guardar && (guardado
+            ? <Badge color="green">Guardado ✓</Badge>
+            : <Btn size="sm" onClick={guardar}>💾 Guardar informe</Btn>)}
+        </div>
       </div>
 
       {comparadas.length > 0 && (
@@ -230,8 +261,8 @@ function ResultadoAcumulado({ sesion, comparadas, guardar, guardado }) {
       )}
 
       <div style={{ fontSize: 12, color: C.gray500, marginBottom: 6, fontWeight: 600 }}>DETALLE DE LA ÚLTIMA PASADA</div>
-      <div style={{ fontSize: 13, color: C.gray700, lineHeight: 1.6, whiteSpace: "pre-wrap", background: C.gray50, padding: "10px 14px", borderRadius: 6 }}>
-        {sesion.ultimoTexto}
+      <div style={{ fontSize: 13, color: C.gray700, lineHeight: 1.7, background: C.gray50, padding: "14px 18px", borderRadius: 8, borderLeft: `3px solid ${C.red}` }}>
+        <MarkdownSimple texto={sesion.ultimoTexto} />
       </div>
 
       {sesion.pasadas.length > 1 && (
@@ -302,8 +333,8 @@ function Resultado({ titulo, resultado, prospectos, guardar, guardado }) {
         </div>
       )}
 
-      <div style={{ fontSize: 13, color: C.gray700, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
-        {resultado.texto}
+      <div style={{ fontSize: 13, color: C.gray700, lineHeight: 1.7, background: C.gray50, padding: "14px 18px", borderRadius: 8, borderLeft: `3px solid ${C.red}` }}>
+        <MarkdownSimple texto={resultado.texto} />
       </div>
 
       {(resultado.fuentes || []).length > 0 && (
@@ -355,6 +386,7 @@ function Informes({ currentUser, prospectos }) {
               </div>
               <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                 {inf.comparadas && <Badge color="red">{inf.comparadas.filter(c => !c.cliente).length} no clientes</Badge>}
+                <button onClick={e => { e.stopPropagation(); exportarPDF(inf); }} title="Exportar a PDF" style={{ background: "none", border: `1px solid ${C.gray200}`, borderRadius: 6, padding: "3px 10px", fontSize: 11, color: C.gray700, cursor: "pointer" }}>📄 PDF</button>
                 {puedeEditar && <button onClick={e => { e.stopPropagation(); eliminar(inf.id); }} style={{ background: "none", border: "none", color: C.gray400, cursor: "pointer" }}>🗑</button>}
               </div>
             </div>
