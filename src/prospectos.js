@@ -42,6 +42,18 @@ export const asignar = async (l, vendedorId, porId) => {
         ...(l.estado==="manual" && l.estadoPrevio ? { estado:l.estadoPrevio, estadoPrevio:null } : {}),
       };
   await updateItem(COL_PROSPECTOS, l.id, cambios);
+  // Si se asigna a un nuevo vendedor (distinto al que ya tenía), notificarle vía ticket automático.
+  if (vendedorId && vendedorId !== l.asignadoA && vendedorId !== porId) {
+    try {
+      const { addItem } = await import("./firebase");
+      await addItem("tickets", {
+        titulo: `Te asignaron a ${l.nombre || "una inmobiliaria"}`,
+        descripcion: `Te asignaron la inmobiliaria ${l.nombre || "(sin nombre)"}${l.telefono ? ` · Tel: ${l.telefono}` : ""}${l.email ? ` · Mail: ${l.email}` : ""}. Entrá a Inmobiliarias para arrancar la gestión.`,
+        de: porId, para: vendedorId, estado: "pendiente", tipo: "asignacion",
+        lead_id: l.id,
+      });
+    } catch (e) { console.warn("No se pudo crear ticket de asignación:", e); }
+  }
   return cambios;
 };
 

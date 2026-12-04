@@ -40,7 +40,7 @@ export const ESTADOS_PROSPECTO = {
 
 // Resultados que registra el vendedor al contactar un prospecto
 export const RESULTADOS_GESTION = [
-  {id:"sin_respuesta",label:"No respondió"},
+  {id:"sin_respuesta",label:"Sin respuesta"},
   {id:"contactado",label:"Contactado, en conversación"},
   {id:"volver",label:"Volver a contactar"},
   {id:"reunion_agendada",label:"Reunión agendada"},
@@ -101,6 +101,7 @@ export const TABS = {
     {id:"ventas",label:"Mis ventas"},
     {id:"inmobiliarias",label:"Mis inmobiliarias"},
     {id:"gestiones",label:"Mis gestiones"},
+    {id:"agenda",label:"Mi agenda"},
     {id:"renovaciones",label:"Renovaciones"},
     {id:"cobros",label:"Mis cobros"},
     {id:"kpis",label:"KPIs"},
@@ -116,6 +117,7 @@ export const TABS = {
     {id:"ventas",label:"Ventas"},
     {id:"inmobiliarias",label:"Inmobiliarias"},
     {id:"gestiones",label:"Gestiones"},
+    {id:"agenda",label:"Agenda del equipo"},
     {id:"renovaciones",label:"Renovaciones"},
     {id:"kpis",label:"KPIs"},
     {id:"facturacion",label:"Cobros y facturación"},

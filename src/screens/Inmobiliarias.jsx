@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { C, USERS, ASIGNABLES, DADOS_DE_BAJA, CRMS, RESULTADOS_GESTION, CANALES_GESTION } from "../constants";
 import { Card, Btn, Badge, Stat, Field, Grid2, Modal, ModalHeader, ModalBody, ModalFooter, Spinner, EmptyState, inp } from "../components/UI";
 import { asignar, registrarGestion, linkWhatsapp, fechaCorta, nombreUsuario } from "../prospectos";
+import AdjuntoImagen from "../components/AdjuntoImagen";
+import AdjuntoDocumento from "../components/AdjuntoDocumento";
 import { ESTADOS_COMERCIALES, indexarVentas, ventasDe, estadoComercial, guardarFicha, crearInmobiliaria } from "../inmobiliarias";
 import { hoyISO } from "../cuotas";
 import { fmtMoneda } from "../moneda";
@@ -205,7 +207,7 @@ function Ficha({ x, currentUser, puedeEditar, esGerente, onClose, onCambios, onC
     whatsapp: l.whatsapp || "", web: l.web || "", instagram: l.instagram || "", direccion: l.direccion || "", departamento: l.departamento || "",
     crm_usa: l.crm_usa || "", notas: l.notas || "" };
   const [f, setF] = useState(inicial);
-  const [g, setG] = useState({ canal: "WhatsApp", resultado: "contactado", nota: "", proximoContacto: "" });
+  const [g, setG] = useState({ canal: "WhatsApp", resultado: "contactado", nota: "", proximoContacto: "", captura: null, documento: null });
   const [guardando, setGuardando] = useState(false);
   const [contacto, setContacto] = useState(null);
   const cambiado = Object.keys(inicial).some(k => f[k] !== inicial[k]);
@@ -213,8 +215,17 @@ function Ficha({ x, currentUser, puedeEditar, esGerente, onClose, onCambios, onC
   const wa = linkWhatsapp(l, currentUser.id);
   const est = ESTADOS_COMERCIALES[estado];
 
+  const requiereCaptura = ["sin_respuesta", "contactado", "volver"].includes(g.resultado);
+  const esReunion = g.resultado === "reunion_realizada";
+  const faltanAdjuntos = (requiereCaptura && !g.captura) || (esReunion && !g.documento);
+
   const guardar = async () => { setGuardando(true); onCambios(await guardarFicha(l, f)); setGuardando(false); };
-  const gestionar = async () => { setGuardando(true); onCambios(await registrarGestion(l, { ...g, por: currentUser.id })); setG({ ...g, nota: "", proximoContacto: "" }); setGuardando(false); };
+  const gestionar = async () => {
+    setGuardando(true);
+    onCambios(await registrarGestion(l, { ...g, por: currentUser.id }));
+    setG({ canal: g.canal, resultado: "contactado", nota: "", proximoContacto: "", captura: null, documento: null });
+    setGuardando(false);
+  };
   const reasignar = async id => onCambios(await asignar(l, id || null, currentUser.id));
   const agregarContacto = async () => { onCambios(await guardarFicha(l, { contactos: [...(l.contactos || []), contacto] })); setContacto(null); };
   const campo = (k, label) => <Field label={label}><input value={f[k]} onChange={set(k)} disabled={!puedeEditar} style={inp} /></Field>;
@@ -284,19 +295,46 @@ function Ficha({ x, currentUser, puedeEditar, esGerente, onClose, onCambios, onC
               <Field label="Nota"><input value={g.nota} onChange={e => setG(v => ({ ...v, nota: e.target.value }))} style={inp} placeholder="Qué te dijeron, con quién hablaste…" /></Field>
               <Field label="Volver a contactar el"><input type="date" value={g.proximoContacto} min={hoyISO()} onChange={e => setG(v => ({ ...v, proximoContacto: e.target.value }))} style={inp} /></Field>
             </Grid2>
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
+            {requiereCaptura && (
+              <div style={{ marginTop: 10 }}>
+                <AdjuntoImagen valor={g.captura} onChange={v => setG(x => ({ ...x, captura: v }))}
+                  obligatorio etiqueta="Captura de la gestión"
+                  hint="Screenshot del WhatsApp, del mail o de la llamada — prueba de que se hizo." />
+              </div>
+            )}
+            {esReunion && (
+              <div style={{ marginTop: 10 }}>
+                <AdjuntoDocumento valor={g.documento} onChange={v => setG(x => ({ ...x, documento: v }))}
+                  obligatorio etiqueta="Documento de la reunión"
+                  hint="PDF, Word o imagen con las notas, acuerdos o propuesta (hasta 900KB)." />
+              </div>
+            )}
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 10, flexWrap: "wrap", alignItems: "center" }}>
+              {faltanAdjuntos && <div style={{ fontSize: 11, color: C.red, flex: 1 }}>⚠️ Falta adjuntar {requiereCaptura && !g.captura ? "la captura" : "el documento"} para registrar la gestión.</div>}
               {g.proximoContacto && <BotonCalendario href={linkCalendario({ nombre: l.nombre, fecha: g.proximoContacto, telefono: l.telefono, nota: g.nota, vendedor: l.asignadoA })} />}
-              <Btn size="sm" variant="primary" disabled={guardando} onClick={gestionar}>Registrar gestión</Btn>
+              <Btn size="sm" variant="primary" disabled={guardando || faltanAdjuntos} onClick={gestionar}>Registrar gestión</Btn>
             </div>
           </div>
         )}
         {[...(l.gestiones || [])].reverse().map((h, i) => (
-          <div key={i} style={{ fontSize: 12, color: C.gray600, padding: "4px 0", borderBottom: `1px solid ${C.gray100}` }}>
-            <strong>{fechaCorta(h.fecha)}</strong> · {h.canal} · {RESULTADOS_GESTION.find(r => r.id === h.resultado)?.label} · {nombreUsuario(h.por)}
-            {h.nota && <span style={{ color: C.gray500 }}> — “{h.nota}”</span>}
-            {h.proximoContacto && <span> · volver el {fechaCorta(h.proximoContacto)}</span>}
-            {h.proximoContacto && h.proximoContacto >= hoyISO() && i === 0 &&
-              <a href={linkCalendario({ nombre: l.nombre, fecha: h.proximoContacto, telefono: l.telefono, nota: h.nota, vendedor: l.asignadoA })} target="_blank" rel="noreferrer" style={{ marginLeft: 6, color: C.red, fontWeight: 600, textDecoration: "none" }}>📅 Agendar</a>}
+          <div key={i} style={{ fontSize: 12, color: C.gray600, padding: "6px 0", borderBottom: `1px solid ${C.gray100}` }}>
+            <div>
+              <strong>{fechaCorta(h.fecha)}</strong> · {h.canal} · {RESULTADOS_GESTION.find(r => r.id === h.resultado)?.label} · {nombreUsuario(h.por)}
+              {h.nota && <span style={{ color: C.gray500 }}> — “{h.nota}”</span>}
+              {h.proximoContacto && <span> · volver el {fechaCorta(h.proximoContacto)}</span>}
+              {h.proximoContacto && h.proximoContacto >= hoyISO() && i === 0 &&
+                <a href={linkCalendario({ nombre: l.nombre, fecha: h.proximoContacto, telefono: l.telefono, nota: h.nota, vendedor: l.asignadoA })} target="_blank" rel="noreferrer" style={{ marginLeft: 6, color: C.red, fontWeight: 600, textDecoration: "none" }}>📅 Agendar</a>}
+            </div>
+            {(h.captura || h.documento) && (
+              <div style={{ display: "flex", gap: 8, marginTop: 4, flexWrap: "wrap" }}>
+                {h.captura && <a href={h.captura.dataUrl} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+                  <img src={h.captura.dataUrl} alt="captura" style={{ width: 40, height: 40, objectFit: "cover", borderRadius: 6, border: `1px solid ${C.gray200}`, cursor: "pointer" }} />
+                </a>}
+                {h.documento && <a href={h.documento.dataUrl} download={h.documento.nombre} style={{ fontSize: 11, color: C.red, padding: "4px 10px", border: `1px solid ${C.gray200}`, borderRadius: 6, textDecoration: "none", background: C.gray50 }}>
+                  📄 {h.documento.nombre}
+                </a>}
+              </div>
+            )}
           </div>
         ))}
         {!(l.gestiones || []).length && <div style={{ fontSize: 12, color: C.gray400 }}>Sin gestiones todavía.</div>}

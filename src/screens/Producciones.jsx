@@ -115,26 +115,43 @@ export default function Producciones({ currentUser, productions, setProductions,
         })}
       </div>
 
-      {currentUser.role==="marketing"&&(
-        <div style={{marginTop:24}}>
-          <div style={{fontWeight:600,fontSize:14,marginBottom:12}}>Calendario</div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:2}}>
-            {["L","M","M","J","V","S","D"].map((d,i)=><div key={i} style={{textAlign:"center",fontSize:10,color:C.gray400,padding:"4px 0",fontWeight:500}}>{d}</div>)}
-            {Array.from({length:30},(_,i)=>{
-              const day=i+1;
-              const dayProds=productions.filter(p=>p.confirmado&&p.fecha&&new Date(p.fecha).getDate()===day);
-              const has=dayProds.length>0;
-              return(
-                <div key={i} onClick={()=>has&&setCalendarModal(dayProds[0])}
-                  style={{textAlign:"center",padding:"6px 2px",borderRadius:6,background:has?C.red:C.gray100,color:has?C.white:C.gray700,fontSize:has?9:12,fontWeight:has?600:400,cursor:has?"pointer":"default",overflow:"hidden",minHeight:36,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:1}}>
-                  <div>{day}</div>
-                  {has&&<div style={{fontSize:8,lineHeight:1,opacity:0.9}}>{dayProds[0].cliente.slice(0,7)}{dayProds[0].cliente.length>7?"…":""}</div>}
-                </div>
-              );
-            })}
-          </div>
+      {/* Calendario de producciones confirmadas: visible para todos. Vendedores lo usan para saber cuándo hay
+          sesión de fotos de cada cliente; marketing y gerencia lo usan para planear. Muestra siempre el mes
+          en curso con el nombre del cliente embebido. */}
+      <div style={{marginTop:24}}>
+        <div style={{fontWeight:600,fontSize:14,marginBottom:12,display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:8}}>
+          <span>Calendario de producciones — {new Date().toLocaleDateString("es-UY",{month:"long",year:"numeric"})}</span>
+          <span style={{fontSize:11,color:C.gray500,fontWeight:400}}>{productions.filter(p=>p.confirmado).length} confirmadas</span>
         </div>
-      )}
+        <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:2}}>
+          {["L","M","M","J","V","S","D"].map((d,i)=><div key={i} style={{textAlign:"center",fontSize:10,color:C.gray400,padding:"4px 0",fontWeight:500}}>{d}</div>)}
+          {(() => {
+            const hoy = new Date();
+            const anio = hoy.getFullYear();
+            const mes = hoy.getMonth();
+            const primer = new Date(anio, mes, 1);
+            const diasMes = new Date(anio, mes+1, 0).getDate();
+            const diaInicio = primer.getDay() === 0 ? 6 : primer.getDay()-1;
+            return [
+              ...Array.from({length:diaInicio}, (_,i)=><div key={"e"+i} style={{minHeight:36}}/>),
+              ...Array.from({length:diasMes}, (_,i)=>{
+                const day=i+1;
+                const dayProds=productions.filter(p=>p.confirmado&&p.fecha&&new Date(p.fecha+"T12:00:00").getDate()===day&&new Date(p.fecha+"T12:00:00").getMonth()===mes&&new Date(p.fecha+"T12:00:00").getFullYear()===anio);
+                const has=dayProds.length>0;
+                const esHoy = day === hoy.getDate();
+                return(
+                  <div key={i} onClick={()=>has&&setCalendarModal(dayProds[0])}
+                    style={{textAlign:"center",padding:"6px 2px",borderRadius:6,background:has?C.red:(esHoy?"#FEF3C7":C.gray100),color:has?C.white:C.gray700,fontSize:has?9:12,fontWeight:(has||esHoy)?600:400,cursor:has?"pointer":"default",overflow:"hidden",minHeight:36,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:1,border:esHoy&&!has?"1px solid #F5A623":"none"}}>
+                    <div>{day}</div>
+                    {has&&<div style={{fontSize:8,lineHeight:1,opacity:0.9}}>{dayProds[0].cliente.slice(0,8)}{dayProds[0].cliente.length>8?"…":""}</div>}
+                    {dayProds.length>1&&<div style={{fontSize:7,opacity:0.8}}>+{dayProds.length-1}</div>}
+                  </div>
+                );
+              }),
+            ];
+          })()}
+        </div>
+      </div>
     </div>
   );
 }

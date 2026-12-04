@@ -29,6 +29,7 @@ import KPIs, { kpisDe } from "./screens/KPIs";
 import Producciones from "./screens/Producciones";
 import Competencias from "./screens/Competencias";
 import ConfigIA from "./screens/ConfigIA";
+import Agenda from "./screens/Agenda";
 import AlertaRenovaciones from "./components/AlertaRenovaciones";
 import ResumenSemanal from "./components/ResumenSemanal";
 import { COL_PROSPECTOS, marcarCliente, fechaCorta, nombreUsuario } from "./prospectos";
@@ -715,11 +716,14 @@ export default function App() {
           if(!cobros.length) return null;
           return (
             <div style={{marginBottom:20}}>
-              <div style={{fontWeight:600,fontSize:14,color:C.amber,marginBottom:10}}>⚠️ Cobros pendientes este mes ({cobros.length})</div>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}>
+                <div style={{fontWeight:600,fontSize:14,color:C.amber}}>⚠️ Cobros pendientes este mes ({cobros.length})</div>
+                <Btn size="sm" variant="primary" onClick={()=>irA("cobros")}>Ir a mis cobros →</Btn>
+              </div>
               <div style={{display:"flex",flexDirection:"column",gap:6}}>
                 {cobros.map(({s,c})=>{
                   return (
-                    <Card key={`${s.id}_${c.numero}`} style={{border:`1px solid ${C.amber}`,background:C.amberLight}}>
+                    <Card key={`${s.id}_${c.numero}`} style={{border:`1px solid ${C.amber}`,background:C.amberLight,cursor:"pointer"}} onClick={()=>irA("cobros")}>
                       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:8}}>
                         <div>
                           <div style={{fontWeight:600,fontSize:13,color:C.black}}>{s.inmobiliaria}</div>
@@ -1040,6 +1044,7 @@ export default function App() {
     presentaciones:<Presentaciones presentaciones={presentaciones} setPresentaciones={setPresentaciones} currentUser={user}/>,
     competencias:<Competencias currentUser={user} prospectos={prospectos} cargarInmobiliarias={cargarProspectos} sales={sales}/>,
     config_ia:<ConfigIA currentUser={user}/>,
+    agenda:<Agenda currentUser={user} prospectos={prospectos} cargarInmobiliarias={cargarProspectos} setProspectos={setProspectos}/>,
   };
 
   return (
