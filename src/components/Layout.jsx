@@ -8,7 +8,7 @@ const AREAS = [
   { titulo: "Administración", ids: ["facturacion", "cobros", "comisiones_crm", "comisiones", "reportes", "correccion_fechas"] },
   { titulo: "Marketing y operaciones", ids: ["producciones", "disponibilidad", "social", "assets", "metricas", "competencias", "presentaciones", "documentos"] },
   { titulo: "Equipo", ids: ["tareas", "tickets"] },
-  { titulo: "Configuración", ids: ["config_ia"] },
+  { titulo: "Configuración", ids: ["config_ia", "config_google"] },
 ];
 const ANCHO_MENU = 232;
 

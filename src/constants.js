@@ -131,6 +131,7 @@ export const TABS = {
     {id:"tareas",label:"Tareas"},
     {id:"tickets",label:"Tickets"},
     {id:"config_ia",label:"Configuración IA"},
+    {id:"config_google",label:"Configuración Google"},
   ],
   marketing:[
     {id:"producciones",label:"Producciones"},
@@ -150,6 +151,7 @@ export const TABS = {
     {id:"tareas",label:"Tareas"},
     {id:"tickets",label:"Tickets"},
     {id:"config_ia",label:"Configuración IA"},
+    {id:"config_google",label:"Configuración Google"},
   ],
   gerente_general:[
     {id:"dashboard_ggeneral",label:"Dashboard"},

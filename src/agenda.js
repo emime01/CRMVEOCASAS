@@ -82,6 +82,14 @@ export const borrarSlot = (l, slotId) => ({
   agenda: (l.agenda || []).filter(s => s.id !== slotId),
 });
 
+// Guardar el ID del evento creado en Google Calendar (para poder updatearlo/borrarlo después).
+export const marcarSlotConGoogle = (l, slotId, googleEventId) => ({
+  agenda: (l.agenda || []).map(s => s.id === slotId ? { ...s, googleEventId } : s),
+});
+
+// Obtener el slot (y su googleEventId) por id.
+export const slotPorId = (l, slotId) => (l.agenda || []).find(s => s.id === slotId);
+
 // Nombre legible del día: "Lunes 2 dic"
 export const nombreDia = fecha => {
   const dt = new Date(fecha + "T12:00:00");

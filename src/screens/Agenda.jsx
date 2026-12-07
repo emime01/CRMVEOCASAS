@@ -5,7 +5,9 @@ import { updateItem } from "../firebase";
 import { COL_PROSPECTOS, linkWhatsapp, numeroWhatsapp, nombreUsuario, fechaCorta } from "../prospectos";
 import { linkCalendario } from "../seguimientos";
 import { hoyISO } from "../cuotas";
-import { lunesDeLaSemana, agendaSemana, agruparPorDia, agregarSlot, marcarSlotHecho, borrarSlot, nombreDia, esLunes } from "../agenda";
+import { lunesDeLaSemana, agendaSemana, agruparPorDia, agregarSlot, marcarSlotHecho, borrarSlot, marcarSlotConGoogle, slotPorId, nombreDia, esLunes } from "../agenda";
+import { tokenValido, crearEvento, actualizarEvento, borrarEvento } from "../google-calendar";
+import ConectarGoogle from "../components/ConectarGoogle";
 
 const VENDEDORES = USERS.filter(u => u.role === "vendedor");
 const getUser = id => USERS.find(u => u.id === id);
@@ -38,12 +40,37 @@ export default function Agenda({ currentUser, prospectos, cargarInmobiliarias, s
     if (setProspectos) setProspectos(prev => prev.map(p => p.id === leadId ? { ...p, ...cambios } : p));
   };
 
+  // Sincroniza un slot nuevo a Google Calendar y guarda el eventId en el lead.
+  const sincronizarGoogle = async (lead, slot) => {
+    if (!tokenValido()) return;
+    try {
+      const ev = await crearEvento({
+        slotId: slot.id,
+        fecha: slot.fecha, hora: slot.hora,
+        nombreCliente: lead.nombre,
+        resumen: `Contactar a ${lead.nombre}${slot.canal ? ` (${slot.canal})` : ""}`,
+        descripcion: `${slot.nota || ""}${lead.telefono ? `\nTel: ${lead.telefono}` : ""}${lead.email ? `\nMail: ${lead.email}` : ""}\n\nAgenda Veocasas CRM`,
+      });
+      if (ev?.id) await actualizarLead(lead.id, marcarSlotConGoogle({ ...lead, agenda: [...(lead.agenda || []), slot] }, slot.id, ev.id));
+    } catch (e) { console.warn("No se pudo sincronizar con Google Calendar:", e); }
+  };
+
   const hecho = async (it) => {
-    if (it.tipo === "slot") await actualizarLead(it.lead.id, marcarSlotHecho(it.lead, it.slotId));
+    if (it.tipo !== "slot") return;
+    await actualizarLead(it.lead.id, marcarSlotHecho(it.lead, it.slotId));
+    const slot = slotPorId(it.lead, it.slotId);
+    if (slot?.googleEventId && tokenValido()) {
+      try { await borrarEvento(slot.googleEventId); } catch (e) { console.warn("No se pudo borrar evento Google:", e); }
+    }
   };
 
   const borrar = async (it) => {
-    if (it.tipo === "slot" && window.confirm("¿Borrar este slot?")) await actualizarLead(it.lead.id, borrarSlot(it.lead, it.slotId));
+    if (it.tipo !== "slot" || !window.confirm("¿Borrar este slot?")) return;
+    const slot = slotPorId(it.lead, it.slotId);
+    await actualizarLead(it.lead.id, borrarSlot(it.lead, it.slotId));
+    if (slot?.googleEventId && tokenValido()) {
+      try { await borrarEvento(slot.googleEventId); } catch (e) { console.warn("No se pudo borrar evento Google:", e); }
+    }
   };
 
   const porVendedorHoy = esGerente ? VENDEDORES.map(v => ({
@@ -113,15 +140,25 @@ export default function Agenda({ currentUser, prospectos, cargarInmobiliarias, s
       )}
 
       {elegidoSlot && <ModalNuevoSlot lead={elegidoSlot} onClose={() => setElegidoSlot(null)}
-        onGuardar={async slot => { await actualizarLead(elegidoSlot.id, agregarSlot(elegidoSlot, slot)); setElegidoSlot(null); }} />}
+        onGuardar={async slot => {
+          const limpio = { ...slot, id: crypto.randomUUID(), creado: new Date().toISOString() };
+          await actualizarLead(elegidoSlot.id, agregarSlot(elegidoSlot, limpio));
+          await sincronizarGoogle(elegidoSlot, limpio);
+          setElegidoSlot(null);
+        }} />}
 
-      {/* Export a Google Calendar (toda la semana) */}
-      {total > 0 && (
-        <div style={{ marginTop: 20, padding: "12px 16px", background: C.gray50, borderRadius: 10, border: `1px solid ${C.gray200}`, fontSize: 12, color: C.gray600 }}>
-          <strong style={{ color: C.black }}>📅 Conectar con Google Calendar</strong><br />
-          Cada contacto tiene su botón "📅 Agendar" que abre Google Calendar con el evento pre-cargado. Podés agendarlos uno por uno — Google Calendar guarda lo que agendes y aparece en tu teléfono y mails.
+      {/* Sincronización automática con Google Calendar */}
+      <div style={{ marginTop: 20, padding: "12px 16px", background: C.gray50, borderRadius: 10, border: `1px solid ${C.gray200}` }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+          <div style={{ fontSize: 12, color: C.gray700 }}>
+            <strong style={{ color: C.black }}>📅 Sincronización con Google Calendar</strong><br />
+            {tokenValido()
+              ? <>Al agendar un contacto nuevo se crea el evento en tu Google Calendar automáticamente. Al marcarlo como hecho o borrarlo, el evento se elimina.</>
+              : <>Conectá tu cuenta para que los contactos agendados aparezcan automáticamente en tu Google Calendar personal.</>}
+          </div>
+          <ConectarGoogle />
         </div>
-      )}
+      </div>
     </div>
   );
 }

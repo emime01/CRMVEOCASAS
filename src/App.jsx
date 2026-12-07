@@ -29,6 +29,7 @@ import KPIs, { kpisDe } from "./screens/KPIs";
 import Producciones from "./screens/Producciones";
 import Competencias from "./screens/Competencias";
 import ConfigIA from "./screens/ConfigIA";
+import ConfigGoogle from "./screens/ConfigGoogle";
 import Agenda from "./screens/Agenda";
 import AlertaRenovaciones from "./components/AlertaRenovaciones";
 import ResumenSemanal from "./components/ResumenSemanal";
@@ -1044,6 +1045,7 @@ export default function App() {
     presentaciones:<Presentaciones presentaciones={presentaciones} setPresentaciones={setPresentaciones} currentUser={user}/>,
     competencias:<Competencias currentUser={user} prospectos={prospectos} cargarInmobiliarias={cargarProspectos} sales={sales}/>,
     config_ia:<ConfigIA currentUser={user}/>,
+    config_google:<ConfigGoogle currentUser={user}/>,
     agenda:<Agenda currentUser={user} prospectos={prospectos} cargarInmobiliarias={cargarProspectos} setProspectos={setProspectos}/>,
   };
 
