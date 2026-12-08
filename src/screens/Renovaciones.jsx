@@ -5,6 +5,7 @@ import { numeroWhatsapp, nombreUsuario, fechaCorta } from "../prospectos";
 import { hoyISO } from "../cuotas";
 import { linkCalendario } from "../seguimientos";
 import { BotonCalendario } from "./Inmobiliarias";
+import { tokenValido, crearEvento } from "../google-calendar";
 import { renovaciones, registrarGestionRenovacion, ESTADOS_RENOVACION, RESULTADOS_RENOVACION, MOTIVOS_NO_RENUEVA, DIAS_ANTES, DIAS_DESPUES } from "../renovaciones";
 
 // Ventas que vencen o vencieron hace poco: el vendedor contacta, registra cómo va y crea la venta de renovación.
@@ -48,6 +49,17 @@ export default function Renovaciones({ sales, setSales, inmobiliarias, cargarInm
     const v = gestionando.venta;
     const cambios = await registrarGestionRenovacion(v, { ...gestion, por: currentUser.id });
     setSales(prev => prev.map(s => s.id === v.id ? { ...s, ...cambios } : s));
+    // Si está conectado a Google y hay próximo contacto, creamos el evento en su calendar.
+    if (gestion.proximoContacto && tokenValido()) {
+      try {
+        await crearEvento({
+          fecha: gestion.proximoContacto, hora: null,
+          nombreCliente: v.inmobiliaria,
+          resumen: `Renovación: ${v.inmobiliaria}${gestion.canal ? ` (${gestion.canal})` : ""}`,
+          descripcion: `${gestion.nota || ""}${v.telefono ? `\nTel: ${v.telefono}` : ""}${v.mail ? `\nMail: ${v.mail}` : ""}\n\nRenovación — Veocasas CRM`,
+        });
+      } catch (e) { console.warn("No se pudo sincronizar renovación con Google Calendar:", e); }
+    }
     setGestionando(null);
   };
 
@@ -179,7 +191,7 @@ function ModalGestion({ r, onClose, onGuardar }) {
             <Field label="Próximo contacto" hint="Ese día aparece en tu panel y la tarjeta se marca en rojo.">
               <input type="date" value={f.proximoContacto} min={hoyISO()} onChange={set("proximoContacto")} style={inp} />
             </Field>
-            {f.proximoContacto && <div style={{ marginTop: 8 }}><BotonCalendario href={linkCalendario({ nombre: r.venta.inmobiliaria, fecha: f.proximoContacto, telefono: r.venta.telefono, nota: f.nota, tipo: "renovacion", vendedor: r.venta.ejecutivo })} /></div>}
+            {f.proximoContacto && !tokenValido() && <div style={{ marginTop: 8 }}><BotonCalendario href={linkCalendario({ nombre: r.venta.inmobiliaria, fecha: f.proximoContacto, telefono: r.venta.telefono, nota: f.nota, tipo: "renovacion", vendedor: r.venta.ejecutivo })} /></div>}
           </div>
         )}
         {f.resultado === "renueva" && (

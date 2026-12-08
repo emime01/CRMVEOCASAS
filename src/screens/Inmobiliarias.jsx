@@ -329,7 +329,9 @@ function Ficha({ x, currentUser, puedeEditar, esGerente, onClose, onCambios, onC
             )}
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 10, flexWrap: "wrap", alignItems: "center" }}>
               {faltanAdjuntos && <div style={{ fontSize: 11, color: C.red, flex: 1 }}>⚠️ Falta adjuntar {requiereCaptura && !g.captura ? "la captura" : "el documento"} para registrar la gestión.</div>}
-              {g.proximoContacto && <BotonCalendario href={linkCalendario({ nombre: l.nombre, fecha: g.proximoContacto, telefono: l.telefono, nota: g.nota, vendedor: l.asignadoA })} />}
+              {/* Si no está conectado a Google, mostramos el botón para agendar a mano. Si ya está conectado,
+                  el evento se crea solo al dar "Registrar gestión" y el botón sobra. */}
+              {g.proximoContacto && !tokenValido() && <BotonCalendario href={linkCalendario({ nombre: l.nombre, fecha: g.proximoContacto, telefono: l.telefono, nota: g.nota, vendedor: l.asignadoA })} />}
               <Btn size="sm" variant="primary" disabled={guardando || faltanAdjuntos} onClick={gestionar}>Registrar gestión</Btn>
             </div>
           </div>
