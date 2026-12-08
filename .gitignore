@@ -3,3 +3,4 @@ dist/
 .env
 .env.local
 usuarios-iniciales.txt
+firebase-admin-key.json
