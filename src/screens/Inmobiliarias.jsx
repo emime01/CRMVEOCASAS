@@ -4,6 +4,8 @@ import { Card, Btn, Badge, Stat, Field, Grid2, Modal, ModalHeader, ModalBody, Mo
 import { asignar, registrarGestion, linkWhatsapp, fechaCorta, nombreUsuario } from "../prospectos";
 import AdjuntoImagen from "../components/AdjuntoImagen";
 import AdjuntoDocumento from "../components/AdjuntoDocumento";
+import { tokenValido, crearEvento } from "../google-calendar";
+import ConectarGoogle from "../components/ConectarGoogle";
 import { ESTADOS_COMERCIALES, indexarVentas, ventasDe, estadoComercial, guardarFicha, crearInmobiliaria } from "../inmobiliarias";
 import { hoyISO } from "../cuotas";
 import { fmtMoneda } from "../moneda";
@@ -223,6 +225,19 @@ function Ficha({ x, currentUser, puedeEditar, esGerente, onClose, onCambios, onC
   const gestionar = async () => {
     setGuardando(true);
     onCambios(await registrarGestion(l, { ...g, por: currentUser.id }));
+    // Sincronización a Google Calendar: si el vendedor conectó su cuenta y setea un "Volver a contactar",
+    // creamos el evento. Si falla (token expirado, sin internet), seguimos adelante.
+    if (g.proximoContacto && tokenValido()) {
+      try {
+        await crearEvento({
+          fecha: g.proximoContacto,
+          hora: null,
+          nombreCliente: l.nombre,
+          resumen: `Contactar a ${l.nombre}${g.canal ? ` (${g.canal})` : ""}`,
+          descripcion: `${g.nota || ""}${l.telefono ? `\nTel: ${l.telefono}` : ""}${l.email ? `\nMail: ${l.email}` : ""}\n\nAgenda Veocasas CRM`,
+        });
+      } catch (e) { console.warn("No se pudo sincronizar con Google Calendar:", e); alert("Se registró la gestión, pero no se pudo crear el evento en Google Calendar: " + e.message); }
+    }
     setG({ canal: g.canal, resultado: "contactado", nota: "", proximoContacto: "", captura: null, documento: null });
     setGuardando(false);
   };
@@ -286,7 +301,10 @@ function Ficha({ x, currentUser, puedeEditar, esGerente, onClose, onCambios, onC
           </div>
         ) : puedeEditar && <Btn size="sm" onClick={() => setContacto({ nombre: "", cargo: "", email: "", telefono: "" })}>+ Agregar contacto</Btn>}
 
-        <div style={{ marginTop: 18 }}><Titulo>GESTIONES</Titulo></div>
+        <div style={{ marginTop: 18, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+          <Titulo>GESTIONES</Titulo>
+          {puedeEditar && <ConectarGoogle compacto />}
+        </div>
         {puedeEditar && (
           <div style={{ padding: 10, border: `1px solid ${C.gray200}`, borderRadius: 8, marginBottom: 8 }}>
             <Grid2>
