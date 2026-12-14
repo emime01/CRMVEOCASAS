@@ -14,10 +14,12 @@ const hoy = () => new Date().toISOString().slice(0, 10);
 
 // Lo que se marca en el CRM (cobros, facturas, avisos, pagos al CRM) no se pisa al volver a cargar la planilla:
 // queda lo que ya esté marcado en cualquiera de los dos.
-const SEGUIMIENTO_CUOTA = ['pagada', 'fecha_pago', 'medio_pago', 'gestionado', 'nro_factura', 'facturada', 'fecha_factura', 'crm_pagado', 'crm_pagado_fecha'];
-const SEGUIMIENTO_CONTADO = ['cobrado', 'fecha_pago', 'medio_pago_cobro', 'gestionado', 'facturado', 'nro_factura', 'fecha_factura', 'crm_pagado', 'crm_pagado_fecha'];
-const unir = (crm, planilla, campos) => {
-  const r = { ...planilla };
+const SEGUIMIENTO_CUOTA = ['pagada', 'fecha_pago', 'medio_pago', 'gestionado', 'gestionado_en', 'nro_factura', 'facturada', 'fecha_factura', 'crm_pagado', 'crm_pagado_fecha'];
+const SEGUIMIENTO_CONTADO = ['cobrado', 'fecha_pago', 'medio_pago_cobro', 'gestionado', 'gestionado_en', 'facturado', 'nro_factura', 'fecha_factura', 'crm_pagado', 'crm_pagado_fecha'];
+// Cada cuota arranca de la del CRM (así no se pierde nada que el CRM le haya agregado) y toma de la planilla
+// fecha, monto y lo demás; de lo marcado, queda lo que esté marcado en cualquiera de los dos.
+const unir = (crm, planilla, campos, base = false) => {
+  const r = base ? { ...(crm || {}), ...planilla } : { ...planilla };
   for (const c of campos) if (crm?.[c]) r[c] = crm[c];
   return r;
 };
@@ -26,7 +28,7 @@ function conLoDelCRM(previa, v) {
   if (previa.estado) r.estado = previa.estado;  // una venta cancelada en el CRM sigue cancelada
   if (Array.isArray(v.cuotas_detalle)) {
     const antes = previa.cuotas_detalle || [];
-    r.cuotas_detalle = v.cuotas_detalle.map((c, i) => unir(antes.find(a => a.numero === c.numero) || antes[i], c, SEGUIMIENTO_CUOTA));
+    r.cuotas_detalle = v.cuotas_detalle.map((c, i) => unir(antes.find(a => a.numero === c.numero) || antes[i], c, SEGUIMIENTO_CUOTA, true));
   } else Object.assign(r, unir(previa, v, SEGUIMIENTO_CONTADO));
   return r;
 }

@@ -19,6 +19,13 @@ export async function auditarVentas({ antes, desde, restaurar = [], campos = nul
     if (um?.fecha && um.fecha >= desde) res.editadasEnElCRM.push({ id: doc.id, inmobiliaria: doc.data().inmobiliaria, ...um });
   }
 
+  // avisos de pago ("Avisar que pagó") sin cobrar y sin la fecha del aviso
+  res.avisosSinFecha = ahora.docs.flatMap(doc => {
+    const v = doc.data();
+    const pagos = Array.isArray(v.cuotas_detalle) && v.cuotas_detalle.length ? v.cuotas_detalle.map(c => ({ ...c, cobrado: c.pagada })) : [{ ...v, numero: 1 }];
+    return pagos.filter(p => p.gestionado && !p.gestionado_en && !p.cobrado).map(p => `${v.inmobiliaria} · cuota ${p.numero}`);
+  });
+
   if (!antes) return res;
   let previas;
   try {
