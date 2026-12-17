@@ -25,7 +25,8 @@ const unir = (crm, planilla, campos, base = false) => {
 };
 function conLoDelCRM(previa, v) {
   const r = { ...v };
-  if (previa.estado) r.estado = previa.estado;  // una venta cancelada en el CRM sigue cancelada
+  // una venta cancelada en el CRM sigue cancelada; si la planilla la marca anulada, gana la planilla
+  if (previa.estado && v.estado !== 'cancelada') r.estado = previa.estado;
   if (Array.isArray(v.cuotas_detalle)) {
     const antes = previa.cuotas_detalle || [];
     r.cuotas_detalle = v.cuotas_detalle.map((c, i) => unir(antes.find(a => a.numero === c.numero) || antes[i], c, SEGUIMIENTO_CUOTA, true));
@@ -33,7 +34,7 @@ function conLoDelCRM(previa, v) {
   return r;
 }
 
-// cancelar: nombres exactos de ventas del CRM que no están en la planilla y hay que cancelar (ventas de prueba).
+// cancelar: ventas del CRM que no están en las ventas que se pasan y hay que cancelar (ver abajo).
 export async function importarVentasPlanilla(ventas, { aplicar = false, cancelar = [] } = {}) {
   const d = db();
   const [existentes, leadsSnap] = await Promise.all([
@@ -54,7 +55,7 @@ export async function importarVentasPlanilla(ventas, { aplicar = false, cancelar
     const s = slugNombre(l.nombre); if (s && !porNombre.has(s)) porNombre.set(s, doc);
   }
 
-  const res = { ventas: ventas.length, actualizadas: 0, creadas: 0, inmobiliariasNuevas: 0, nuevasNombres: [], inmobiliariasAsignadas: 0, conservadoDelCRM: [], canceladas: [], noListadasEnPlanilla: [] };
+  const res = { ventas: ventas.length, actualizadas: 0, creadas: 0, ventasCreadas: [], inmobiliariasNuevas: 0, nuevasNombres: [], inmobiliariasAsignadas: 0, conservadoDelCRM: [], canceladas: [], noListadasEnPlanilla: [] };
   const usadas = new Set();
   const ops = [];
   const ahora = new Date().toISOString();
@@ -109,13 +110,18 @@ export async function importarVentasPlanilla(ventas, { aplicar = false, cancelar
     } else {
       ops.push([d.collection(VENTAS).doc(), { ...datos, created_at: `${v.fecha_venta || v.fecha_inicio || hoy()}T12:00:00.000Z` }, 'merge']);
       res.creadas++;
+      res.ventasCreadas.push(`${v.inmobiliaria} · ${v.fecha_inicio || 'sin fecha'}`);
     }
   }
   // ventas del CRM que no están en la planilla (se dejan como están: pueden ser historial anterior o repetidas)
+  // cancelar: cada entrada es el nombre ("Kosak"), o {inmobiliaria, fecha_inicio, motivo} para no tocar otra venta
+  // del mismo cliente. El nombre se compara normalizado (sin tildes, mayúsculas ni "Inmobiliaria").
+  const aCancelar = cancelar.map(c => typeof c === 'string' ? { inmobiliaria: c } : c);
   for (const doc of existentes.docs) if (!usadas.has(doc.id)) {
     const v = doc.data();
-    if (cancelar.includes(v.inmobiliaria) && v.estado !== 'cancelada') {
-      ops.push([doc.ref, { estado: 'cancelada', cancelada_en: ahora, motivo_cancelacion: 'Venta de prueba', modificacion_aprobada: false, solicitud_modificacion: false }, 'merge']);
+    const c = aCancelar.find(c => clave(c.inmobiliaria) === clave(v.inmobiliaria) && (!c.fecha_inicio || c.fecha_inicio === v.fecha_inicio));
+    if (c && v.estado !== 'cancelada') {
+      ops.push([doc.ref, { estado: 'cancelada', cancelada_en: ahora, motivo_cancelacion: c.motivo || 'Venta de prueba', modificacion_aprobada: false, solicitud_modificacion: false }, 'merge']);
       res.canceladas.push(`${v.inmobiliaria} · ${v.fecha_inicio || 'sin fecha'}`);
       continue;
     }
