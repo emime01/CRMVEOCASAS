@@ -22,7 +22,7 @@ const DOMINIOS_COMPARTIDOS = ['remax.com.uy', 'century21.com.uy', 'engelvoelkers
 const MAX_POR_CLAVE = 3; // una clave en más registros suele ser una franquicia o un email de grupo: no se une
 
 // vendedores que hoy trabajan (Lucas, Juanba y Stefano ya no están): ante dos vendedores distintos, gana uno de estos
-const VENDEDORES_ACTIVOS = ['paty', 'sebastian', 'mika'];
+const VENDEDORES_ACTIVOS = ['paty', 'sebastian', 'juanba', 'mika'];
 // núcleo del nombre, sin las palabras de rubro: dos registros del mismo grupo tienen que tener nombres parecidos
 const RUBRO = /\b(inmobiliarias?|negocios inmobiliarios|propiedades|bienes raices|real estate|asesores inmobiliarios|desarrollos inmobiliarios|s\.?r\.?l\.?|s\.?a\.?s?\.?|ltda)\b/g;
 const nucleo = n => String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(RUBRO, ' ').replace(/[^a-z0-9]/g, '');

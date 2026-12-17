@@ -32,3 +32,18 @@ export async function bajaUsuarios(ids, { aplicar = false, reasignarA = 'mika' }
     res.inmobiliariasACargo[id] = (await d.collection('prospeccion_leads').where('asignadoA', '==', id).count().get()).data().count;
   return res;
 }
+
+// Volver a dar de alta a alguien dado de baja: su perfil recupera el rol (por defecto vendedor) y puede entrar
+// otra vez con su contraseña. Sus inmobiliarias no vuelven solas: Mika se las reasigna desde el CRM.
+// En el CRM además hay que volver a ponerle su role en USERS (src/constants.js).
+export async function altaUsuarios(ids, { aplicar = false, rol = 'vendedor' } = {}) {
+  const d = db();
+  const res = { perfiles: [], aplicado: aplicar };
+  if (!ids.length) return res;
+  const perfiles = await d.collection('usuarios').where('id', 'in', ids).get();
+  for (const p of perfiles.docs) {
+    res.perfiles.push({ id: p.data().id, rolAntes: p.data().rol, rolNuevo: rol });
+    if (aplicar && p.data().rol === 'inactivo') await p.ref.update({ rol, baja: FieldValue.delete(), alta: new Date().toISOString() });
+  }
+  return res;
+}

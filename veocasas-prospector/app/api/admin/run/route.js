@@ -4,7 +4,7 @@ import { fusionarRepetidas } from '@/lib/fusion';
 import { sincronizarClientesCRM } from '@/lib/crm';
 import { importarBaseOficial } from '@/lib/baseOficial';
 import { importarVentasPlanilla } from '@/lib/ventasPlanilla';
-import { bajaUsuarios } from '@/lib/usuarios';
+import { bajaUsuarios, altaUsuarios } from '@/lib/usuarios';
 import { auditarVentas } from '@/lib/ventasAuditoria';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
@@ -25,6 +25,11 @@ export async function POST(req) {
     if (paso === 'ventas_auditoria') {
       const body = await req.json();
       return Response.json(await auditarVentas({ ...body, aplicar: new URL(req.url).searchParams.get('aplicar') === '1' }));
+    }
+    // volver a dar de alta usuarios dados de baja: body {ids:[...], rol?}; ?aplicar=1 para escribir
+    if (paso === 'alta_usuarios') {
+      const { ids, rol } = await req.json();
+      return Response.json(await altaUsuarios(ids || [], { aplicar: new URL(req.url).searchParams.get('aplicar') === '1', rol }));
     }
     // dar de baja usuarios del CRM: body {ids:[...], reasignarA?}; ?aplicar=1 para escribir
     if (paso === 'baja_usuarios') {
