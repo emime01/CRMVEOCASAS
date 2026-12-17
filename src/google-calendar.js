@@ -149,8 +149,12 @@ export const itemComoEventoGoogle = (item) => {
   // Si hay hora, hacemos un evento de 30min; si no, día completo.
   if (item.hora) {
     const [h, m] = item.hora.split(":").map(Number);
-    const inicio = `${item.fecha}T${String(h).padStart(2, "0")}:${String(m || 0).padStart(2, "0")}:00`;
-    const fin = new Date(new Date(inicio).getTime() + 30 * 60_000).toISOString().slice(0, 19);
+    const p2 = n => String(n).padStart(2, "0");
+    const inicio = `${item.fecha}T${p2(h)}:${p2(m || 0)}:00`;
+    // Fin = inicio + duración, calculado como hora local (sin pasar por UTC, que corría el evento 3 horas)
+    const [a, mm, d] = item.fecha.split("-").map(Number);
+    const f = new Date(Date.UTC(a, mm - 1, d, h, (m || 0) + (item.duracionMin || 30)));
+    const fin = `${f.getUTCFullYear()}-${p2(f.getUTCMonth() + 1)}-${p2(f.getUTCDate())}T${p2(f.getUTCHours())}:${p2(f.getUTCMinutes())}:00`;
     return {
       summary: resumen,
       description: item.descripcion || "",
@@ -159,11 +163,14 @@ export const itemComoEventoGoogle = (item) => {
       extendedProperties: { private: { crmVeocasas: "1", crmSlotId: item.slotId || "" } },
     };
   }
+  // Día completo: Google toma el fin como exclusivo, así que va el día siguiente.
+  const [a, mm, d] = item.fecha.split("-").map(Number);
+  const siguiente = new Date(Date.UTC(a, mm - 1, d + 1)).toISOString().slice(0, 10);
   return {
     summary: resumen,
     description: item.descripcion || "",
     start: { date: item.fecha },
-    end: { date: item.fecha },
+    end: { date: siguiente },
     extendedProperties: { private: { crmVeocasas: "1", crmSlotId: item.slotId || "" } },
   };
 };
