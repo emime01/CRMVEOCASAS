@@ -4,6 +4,7 @@ import { fusionarRepetidas } from '@/lib/fusion';
 import { sincronizarClientesCRM } from '@/lib/crm';
 import { importarBaseOficial } from '@/lib/baseOficial';
 import { importarVentasPlanilla } from '@/lib/ventasPlanilla';
+import { marcarCuotas } from '@/lib/cuotasEstado';
 import { bajaUsuarios, altaUsuarios } from '@/lib/usuarios';
 import { auditarVentas } from '@/lib/ventasAuditoria';
 export const dynamic = 'force-dynamic';
@@ -22,6 +23,11 @@ export async function POST(req) {
       return Response.json(await importarVentasPlanilla(ventas || [], { aplicar: new URL(req.url).searchParams.get('aplicar') === '1', cancelar: cancelar || [] }));
     }
     // ventas: qué cambió desde `antes` (ISO) y cuáles se editaron en el CRM desde `desde`; restaurar: ids (+ campos) con ?aplicar=1
+    // estado de cuotas del control de cobranza (facturadas/pagadas): body {cuotas:[...]}; ?aplicar=1 para escribir
+    if (paso === 'cuotas_estado') {
+      const { cuotas } = await req.json();
+      return Response.json(await marcarCuotas(cuotas || [], { aplicar: new URL(req.url).searchParams.get('aplicar') === '1' }));
+    }
     if (paso === 'ventas_auditoria') {
       const body = await req.json();
       return Response.json(await auditarVentas({ ...body, aplicar: new URL(req.url).searchParams.get('aplicar') === '1' }));
